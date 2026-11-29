@@ -152,8 +152,8 @@ func HandleBodyFollow(delta: float) -> void:
 
 
 # Handles the hand nodes following the camera
-func HandleHandFollow(hand: RigidBody3D, marker: Marker3D, delta : float):
-	var offset := marker.global_position - hand.global_position
+func HandleHandFollow(hand: RigidBody3D, marker: Marker3D, delta: float):
+	var offset = marker.global_position - hand.global_position
 	
 	# Teleports the hands back if it gets caught by a wall or object
 	if offset.length() > HAND_SNAP_DISTANCE:
@@ -164,7 +164,7 @@ func HandleHandFollow(hand: RigidBody3D, marker: Marker3D, delta : float):
 	
 	hand.linear_velocity = offset / delta + velocity
 	
-	var rot := (marker.global_basis * hand.global_basis.inverse()).get_rotation_quaternion()
+	var rot = (marker.global_basis * hand.global_basis.inverse()).get_rotation_quaternion()
 	if rot.w < 0.0:
 		rot = -rot
 	hand.angular_velocity = rot.get_axis() * (rot.get_angle() / delta)
