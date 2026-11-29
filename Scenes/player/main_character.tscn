@@ -6,6 +6,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yih1u"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_smqvi"]
+radius = 0.55
+
 [sub_resource type="BoxMesh" id="BoxMesh_22vlk"]
 size = Vector3(0.28930664, 0.27563477, 1)
 
@@ -20,6 +23,7 @@ points = PackedVector3Array(0.14462501, 0.13781738, 0.5, 0.14462501, -0.13781738
 
 [node name="drizzle" type="CharacterBody3D" unique_id=166496182 groups=["player"]]
 collision_layer = 2
+collision_mask = 13
 script = ExtResource("1_smqvi")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=866735914]
@@ -28,12 +32,28 @@ mesh = SubResource("CapsuleMesh_bfdir")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1108765387]
 shape = SubResource("CapsuleShape3D_yih1u")
 
+[node name="PhysicsBody" type="RigidBody3D" parent="." unique_id=1407844513]
+top_level = true
+collision_layer = 16
+collision_mask = 8
+mass = 85.0
+gravity_scale = 0.0
+lock_rotation = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=2061407779]
+shape = SubResource("CapsuleShape3D_smqvi")
+
 [node name="Hands" type="Node3D" parent="." unique_id=1594092662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2897523, 0)
 
 [node name="LeftHand" type="RigidBody3D" parent="Hands" unique_id=498164151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542, 0, -0.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542, 0.2897523, -0.94)
+top_level = true
 collision_layer = 4
+collision_mask = 9
+mass = 10.0
+gravity_scale = 0.0
+continuous_cd = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Hands/LeftHand" unique_id=713629715]
 mesh = SubResource("BoxMesh_22vlk")
@@ -43,6 +63,8 @@ shape = SubResource("ConvexPolygonShape3D_smqvi")
 
 [node name="LeftHandArea" type="Area3D" parent="Hands/LeftHand" unique_id=1893813874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+collision_layer = 0
+collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hands/LeftHand/LeftHandArea" unique_id=247175027]
 shape = SubResource("SphereShape3D_22vlk")
@@ -51,8 +73,13 @@ shape = SubResource("SphereShape3D_22vlk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0, -0.5)
 
 [node name="RightHand" type="RigidBody3D" parent="Hands" unique_id=1705424413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0, -0.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.2897523, -0.94)
+top_level = true
 collision_layer = 4
+collision_mask = 9
+mass = 10.0
+gravity_scale = 0.0
+continuous_cd = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Hands/RightHand" unique_id=741111296]
 mesh = SubResource("BoxMesh_22vlk")
@@ -62,6 +89,8 @@ shape = SubResource("ConvexPolygonShape3D_3p8rt")
 
 [node name="RightHandArea" type="Area3D" parent="Hands/RightHand" unique_id=1518916508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.50515777)
+collision_layer = 0
+collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hands/RightHand/RightHandArea" unique_id=1261585303]
 shape = SubResource("SphereShape3D_22vlk")

@@ -10,6 +10,8 @@ const SENSITIVITY : float = 0.003
 const PUSH_FORCE : float = 2.0
 const MIN_THROW_VELOCITY = 1.5
 const MAX_THROW_VELOCITY = 15.0
+const HAND_SNAP_DISTANCE : float = 1.5
+const BODY_SNAP_DISTANCE : float = 1.0
 
 const ARM_BACK : float = 200
 
@@ -32,8 +34,8 @@ var right_hand_item : object
 @onready var head : Node3D = $Head
 @onready var camera : Camera3D = $Head/Camera3D
 
-@onready var left_hand : Node3D = $Hands/LeftHand
-@onready var right_hand : Node3D = $Hands/RightHand
+@onready var left_hand : RigidBody3D = $Hands/LeftHand
+@onready var right_hand : RigidBody3D = $Hands/RightHand
 
 @onready var left_hand_marker : Marker3D = $Head/Camera3D/MarkerLeftHand
 @onready var right_hand_marker : Marker3D = $Head/Camera3D/MarkerRightHand
@@ -54,33 +56,43 @@ var right_hand_item : object
 @onready var left_hand_charge : ProgressBar = $left_hand_charge
 @onready var right_hand_charge : ProgressBar = $right_hand_charge
 
+@onready var physics_body : RigidBody3D = $PhysicsBody
+
 @export var ingame_ui: Control
 
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	ingame_ui.settings_toggled.connect(_on_settings_toggled)
-	left_hand.visible = false
-	right_hand.visible = false
+	physics_body.add_collision_exception_with(self)
+	for hand in [left_hand, right_hand]:
+		hand.add_collision_exception_with(self)
+		hand.add_collision_exception_with(physics_body)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	HandleMouseLook(event)
 
 
-# Checks Settings signal from the InGameUI Scene If Mouse Cursor is Activated
+# Checks settings signal from the InGameUI scene if mouse cursor is activated
 func _on_settings_toggled(is_toggled: bool):
 	in_settings = is_toggled
 
 
-# Handles the Hand Nodes Following Camera (Since They Aren't Child Nodes)
-func HandleHandFollow(hand: RigidBody3D, marker: Marker3D):
-	var follow_pos = marker.global_position - hand.global_position
-	hand.linear_velocity = (follow_pos * HAND_STRENGTH)
-	hand.linear_velocity = (follow_pos * HAND_STRENGTH)
-
-	var follow_rot = (marker.global_basis * hand.global_basis.inverse()).get_rotation_quaternion()
-	hand.angular_velocity = follow_rot.get_axis() * follow_rot.get_angle() * HAND_STRENGTH
+func _physics_process(delta: float) -> void:
+	# Adds the gravity for player, regardless if they are paused or not
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	# If mouse cursor isn't activated, player input is allowed
+	if !in_settings:
+		HandleInput()
+	
+	move_and_slide()
+	
+	HandleBodyFollow(delta)
+	HandleHandFollow(left_hand, left_hand_marker, delta)
+	HandleHandFollow(right_hand, right_hand_marker, delta)
 
 
 func _on_right_hand_area_body_entered(body: Node3D) -> void:
@@ -127,34 +139,38 @@ func _on_left_hand_area_body_entered(body: Node3D) -> void:
 			left_hand.visible = true
 
 
-func _physics_process(delta: float) -> void:
-	# Adds the Gravity for Player
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+func HandleBodyFollow(delta: float) -> void:
+	var offset := global_position - physics_body.global_position
 	
-	# If Mouse Cursor isn't Activated, Player Input is Allowed
-	if !in_settings:
-		HandleInput()
+	# Teleports the body back if it gets caught by a wall or object
+	if offset.length() > BODY_SNAP_DISTANCE:
+		physics_body.global_position = global_position
+		physics_body.linear_velocity = Vector3.ZERO
+		return
 	
-	HandleHandFollow(left_hand, left_hand_marker)
-	HandleHandFollow(right_hand, right_hand_marker)
-	
-	move_and_slide()
-	
-	HandleObjectCollision()
+	physics_body.linear_velocity = offset / delta + velocity
 
 
-func HandleObjectCollision():
-	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i)
-		var collider = collision.get_collider()
-		if collider is RigidBody3D:
-			var push_dir = -collision.get_normal()
-			push_dir.y = 0
-			collider.apply_central_impulse(push_dir * PUSH_FORCE)
+# Handles the hand nodes following the camera
+func HandleHandFollow(hand: RigidBody3D, marker: Marker3D, delta : float):
+	var offset := marker.global_position - hand.global_position
+	
+	# Teleports the hands back if it gets caught by a wall or object
+	if offset.length() > HAND_SNAP_DISTANCE:
+		hand.global_transform = marker.global_transform
+		hand.linear_velocity = Vector3.ZERO
+		hand.angular_velocity = Vector3.ZERO
+		return
+	
+	hand.linear_velocity = offset / delta + velocity
+	
+	var rot := (marker.global_basis * hand.global_basis.inverse()).get_rotation_quaternion()
+	if rot.w < 0.0:
+		rot = -rot
+	hand.angular_velocity = rot.get_axis() * (rot.get_angle() / delta)
 
 
-# Handles All Player Input 
+# Handles all player input 
 func HandleInput():
 	HandleWASDInput()
 	HandleJump()
@@ -162,8 +178,8 @@ func HandleInput():
 	HandleThrow(right_hand_item, right_hand_obj, right_hand_throw_timer, right_state, "right_click")
 	HandleItemDrop(left_hand_obj, left_hand_item, "drop_item_left")
 	HandleItemDrop(right_hand_obj, right_hand_item, "drop_item_right")
-	HandleHandExtend(left_hand, left_hand_area, left_hand_item, "left_click")
-	HandleHandExtend(right_hand, right_hand_area, right_hand_item, "right_click")
+	HandleHandExtend(left_hand, left_hand_area, left_hand_coll, left_hand_item, "left_click")
+	HandleHandExtend(right_hand, right_hand_area, right_hand_coll, right_hand_item, "right_click")
 	
 	left_hand_charge.value = left_hand_throw_timer.wait_time - left_hand_throw_timer.time_left
 	right_hand_charge.value = right_hand_throw_timer.wait_time - right_hand_throw_timer.time_left
@@ -196,13 +212,14 @@ func HandleJump():
 
 
 # Handles Extending Hand When Player is Holding Click or if Item is in Hand
-func HandleHandExtend(hand: Node3D, hand_area: Area3D, hand_item: object, input: String):
-	if Input.is_action_pressed(input):
-		hand.visible = true
-		hand_area.process_mode = Node.PROCESS_MODE_INHERIT
-	elif !hand_item:
-		hand.visible = false
-		hand_area.process_mode = Node.PROCESS_MODE_DISABLED
+func HandleHandExtend(hand: Node3D, hand_area: Area3D, hand_coll: CollisionShape3D, hand_item: object, input: String):
+	var extended = Input.is_action_pressed(input) or hand_item != null
+
+	hand.visible = extended
+	hand_area.process_mode = Node.PROCESS_MODE_INHERIT if extended else Node.PROCESS_MODE_DISABLED
+
+	if hand_coll.disabled == extended:
+		hand_coll.set_deferred("disabled", not extended)
 
 
 # Handles Dropping the Item by Reparenting From the Hand to the World

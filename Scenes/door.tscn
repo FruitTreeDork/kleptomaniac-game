@@ -88,6 +88,8 @@ shadow_mesh = SubResource("ArrayMesh_31mue")
 size = Vector3(2.9934082, 5.010803, 0.5986328)
 
 [node name="door" type="RigidBody3D" unique_id=1334753335]
+collision_layer = 8
+collision_mask = 29
 script = ExtResource("1_fahql")
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1663205540]
@@ -102,6 +104,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50305176, 2.5034485, 0)
 shape = SubResource("BoxShape3D_22vlk")
 
 [node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=1923281104]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 2.7192461, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 4.719246, 0)
+node_a = NodePath("..")
+angular_limit/enable = true
+
+[node name="HingeJoint3D2" type="HingeJoint3D" parent="." unique_id=683880202]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 0.7192459, 0)
 node_a = NodePath("..")
 angular_limit/enable = true
