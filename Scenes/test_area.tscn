@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="7_kbjuv"]
 [ext_resource type="PackedScene" uid="uid://biiwit8qifeob" path="res://3D_Models/person.glb" id="8_msx0k"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
+[ext_resource type="Texture2D" uid="uid://c4b4oks4v0t35" path="res://3D_Models/textures/bottle_Material.png" id="11_nu6al"]
+[ext_resource type="Script" uid="uid://bhfbyiivbvswc" path="res://Scenes/bottle_spawner.gd" id="12_kdq2s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0xqr"]
 albedo_texture = ExtResource("4_m0xqr")
@@ -167,6 +169,11 @@ sky_material = SubResource("ProceduralSkyMaterial_3n873")
 [sub_resource type="Environment" id="Environment_yih1u"]
 background_mode = 2
 sky = SubResource("Sky_gv3r5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kdq2s"]
+albedo_texture = ExtResource("11_nu6al")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yih1u"]
 
 [node name="test_area" type="Node3D" unique_id=190970809]
 
@@ -355,3 +362,19 @@ light_energy = 25.0
 
 [node name="enemy" parent="." unique_id=275048603 instance=ExtResource("10_sm5jj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2000003, 2.5000005, 5.8999996)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1047176478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 0)
+use_collision = true
+collision_mask = 3
+material = SubResource("StandardMaterial3D_kdq2s")
+script = ExtResource("12_kdq2s")
+
+[node name="Area3D" type="Area3D" parent="CSGBox3D" unique_id=1491525276]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/Area3D" unique_id=1430900000]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_yih1u")
+
+[connection signal="area_entered" from="CSGBox3D/Area3D" to="CSGBox3D" method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="CSGBox3D/Area3D" to="CSGBox3D" method="_on_area_3d_body_entered"]
