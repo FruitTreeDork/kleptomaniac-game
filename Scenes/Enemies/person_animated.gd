@@ -22,7 +22,7 @@ var state : int = idle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	state == idle
+	state = idle
 	animation_player.play("wave")
 	physical_bone_simulator_3d.process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -30,25 +30,40 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	
-	detect_collision()
-	move_and_slide()
-	
 	if state == idle:
 		self.rotate_y(1* delta)
 		animation_player.play("wave")
-	if state == walking || (ray_cast_3d.is_colliding() && ray_cast_3d.get_collider().name == "drizzle"):
-		self.look_at(target_body.position)
-		var dir = global_position.direction_to(target_body.global_position)
-		velocity = dir * SPEED * delta
-		move_and_slide()
-		animation_player.play("shmoving")
+		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().name == "drizzle":
+			target_body = ray_cast_3d.get_collider()
+			state = walking
+	elif (state == walking) || (ray_cast_3d.is_colliding()):
+		if target_body:
+			self.look_at(target_body.position)
+			self.rotation.x = 0
+			self.rotation.z = 0
+			var dir = global_position.direction_to(target_body.global_position)
+			velocity = dir * SPEED * delta
+			move_and_slide()
+			animation_player.play("shmoving")
 	elif state == too_close:
 		self.look_at(target_body.position)
+		self.rotation.x = 0
+		self.rotation.z = 0
 		animation_player.play("wave")
 	elif state == dead:
-		animation_player.stop()
 		physical_bone_simulator_3d.process_mode = Node.PROCESS_MODE_INHERIT
 		ragdoll()
+		#print("I'm Dead")
+	
+	if self.get_slide_collision_count() > 0:
+		for i in self.get_slide_collision_count():
+			if self.get_slide_collision(i).get_collider().is_in_group("objects"):
+				state = dead
+	
+	if self.get_slide_collision_count() > 0:
+		for i in self.get_slide_collision_count():
+			pass
+			#print(self.get_slide_collision(i).get_collider())
 	
 
 
