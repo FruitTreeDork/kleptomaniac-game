@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bf8jnfrx0g5tp" path="res://Scenes/objects/toxic_barrel.tscn" id="3_3n873"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_msx0k"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_m0xqr"]
-[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/ui/Scenes/in_game_ui.tscn" id="7_kbjuv"]
+[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="7_kbjuv"]
 [ext_resource type="PackedScene" uid="uid://biiwit8qifeob" path="res://3D_Models/person.glb" id="8_msx0k"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
 [ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/door.tscn" id="11_nu6al"]

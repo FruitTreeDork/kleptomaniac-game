@@ -3,6 +3,8 @@ extends CharacterBody3D
 @onready var animation_player: AnimationPlayer = $person_animated_loop/AnimationPlayer
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
 
+@onready var physical_bone_simulator_3d: PhysicalBoneSimulator3D = $person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D
+
 const SPEED = 100
 
 var health = 100
@@ -12,6 +14,7 @@ var target_body
 enum {  idle = 0,
 		walking = 1,
 		too_close = 2,
+		dead = 3,
 	}
 
 
@@ -19,15 +22,21 @@ var state : int = idle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	state == idle
 	animation_player.play("wave")
+	physical_bone_simulator_3d.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	
+	detect_collision()
+	move_and_slide()
+	
 	if state == idle:
 		self.rotate_y(1* delta)
 		animation_player.play("wave")
-	elif state == walking || (ray_cast_3d.is_colliding() && ray_cast_3d.get_collider().name == "drizzle"):
+	if state == walking || (ray_cast_3d.is_colliding() && ray_cast_3d.get_collider().name == "drizzle"):
 		self.look_at(target_body.position)
 		var dir = global_position.direction_to(target_body.global_position)
 		velocity = dir * SPEED * delta
@@ -36,6 +45,10 @@ func _physics_process(delta: float) -> void:
 	elif state == too_close:
 		self.look_at(target_body.position)
 		animation_player.play("wave")
+	elif state == dead:
+		animation_player.stop()
+		physical_bone_simulator_3d.process_mode = Node.PROCESS_MODE_INHERIT
+		ragdoll()
 	
 
 
@@ -60,3 +73,11 @@ func _on_too_close_body_exited(body: Node3D) -> void:
 	if body.name == "drizzle":
 		target_body = body
 		state = walking
+
+func ragdoll() -> void:
+	physical_bone_simulator_3d.physical_bones_start_simulation()
+
+func detect_collision() -> void:
+	if get_slide_collision_count() > 0:
+		for i in get_slide_collision_count():
+			print(get_slide_collision(i).get_collider())
