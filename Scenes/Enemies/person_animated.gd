@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().name == "drizzle":
 			target_body = ray_cast_3d.get_collider()
 			state = walking
-	elif (state == walking) || (ray_cast_3d.is_colliding()):
+	elif (state == walking) and (ray_cast_3d.is_colliding()):
 		if target_body:
 			self.look_at(target_body.position)
 			self.rotation.x = 0
@@ -53,11 +53,10 @@ func _physics_process(delta: float) -> void:
 		self.rotation.z = 0
 		animation_player.play("wave")
 	elif state == dead:
+		default_col.disabled = true
 		animation_player.stop()
 		physical_bone_simulator_3d.process_mode = Node.PROCESS_MODE_INHERIT
-		default_col.disabled = true
 		ragdoll()
-		#print("I'm Dead")
 	
 	if self.get_slide_collision_count() > 0:
 		for i in self.get_slide_collision_count():
