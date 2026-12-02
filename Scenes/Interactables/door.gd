@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-var stiffness : float = 20.0
+var stiffness : float = 10.0
 var damping : float = 4.0
 var original_direction : Vector3
 

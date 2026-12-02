@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://bf8jnfrx0g5tp"]
 
-[ext_resource type="Script" uid="uid://sngqlque0kiq" path="res://Scenes/object_class.gd" id="1_6d2gk"]
+[ext_resource type="Script" uid="uid://sngqlque0kiq" path="res://Scenes/Objects/object_class.gd" id="1_6d2gk"]
 [ext_resource type="Texture2D" uid="uid://up58tyeudr6q" path="res://3D_Models/textures/Toxic_barrel_Cylinder.png" id="1_sjen0"]
 [ext_resource type="Texture2D" uid="uid://dv2eb0elufvro" path="res://3D_Models/textures/Toxic_barrel_Cylinder_1.png" id="2_6d2gk"]
-[ext_resource type="Script" uid="uid://6otvht3884y3" path="res://Scenes/object_resource.gd" id="2_8mr62"]
+[ext_resource type="Script" uid="uid://6otvht3884y3" path="res://Scenes/Objects/object_resource.gd" id="2_8mr62"]
 
 [sub_resource type="Resource" id="Resource_15qo1"]
 script = ExtResource("2_8mr62")
@@ -100,7 +100,6 @@ shadow_mesh = SubResource("ArrayMesh_6ogw6")
 collision_layer = 8
 collision_mask = 29
 mass = 60.0
-gravity_scale = 2.0
 script = ExtResource("1_6d2gk")
 obj_data = SubResource("Resource_15qo1")
 

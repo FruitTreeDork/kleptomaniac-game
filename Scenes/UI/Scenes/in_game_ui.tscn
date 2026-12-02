@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dqw2hb8v7506o"]
 
-[ext_resource type="Script" uid="uid://bjxlwrjkwc0h3" path="res://Scenes/ui/Scripts/Windows/in_game_ui.gd" id="1_wunc1"]
+[ext_resource type="Script" uid="uid://bjxlwrjkwc0h3" path="res://Scenes/UI/Scripts/Windows/in_game_ui.gd" id="1_wunc1"]
 [ext_resource type="FontFile" uid="uid://bo4rfv0w5bfxg" path="res://UI_Assets/Fonts/TAHOMA.TTF" id="2_33jqc"]
-[ext_resource type="Script" uid="uid://phx4q5r3awoh" path="res://Scenes/ui/Scripts/Elements/minimize.gd" id="3_8fagb"]
-[ext_resource type="Script" uid="uid://beg1npqi2qel0" path="res://Scenes/ui/Scripts/Tools/bevel.gd" id="4_h0h2l"]
-[ext_resource type="Script" uid="uid://bbqa27y2iy5lw" path="res://Scenes/ui/Scripts/Elements/maximize.gd" id="5_xy2rn"]
-[ext_resource type="Script" uid="uid://djgjj8wyqc2y" path="res://Scenes/ui/Scripts/Elements/exit.gd" id="6_3r828"]
-[ext_resource type="PackedScene" uid="uid://drhb06x717bmo" path="res://Scenes/ui/Scenes/inventory_box.tscn" id="7_h0pud"]
+[ext_resource type="Script" uid="uid://phx4q5r3awoh" path="res://Scenes/UI/Scripts/Elements/minimize.gd" id="3_8fagb"]
+[ext_resource type="Script" uid="uid://beg1npqi2qel0" path="res://Scenes/UI/Scripts/Tools/bevel.gd" id="4_h0h2l"]
+[ext_resource type="Script" uid="uid://bbqa27y2iy5lw" path="res://Scenes/UI/Scripts/Elements/maximize.gd" id="5_xy2rn"]
+[ext_resource type="Script" uid="uid://djgjj8wyqc2y" path="res://Scenes/UI/Scripts/Elements/exit.gd" id="6_3r828"]
+[ext_resource type="PackedScene" uid="uid://drhb06x717bmo" path="res://Scenes/UI/Scenes/inventory_box.tscn" id="7_h0pud"]
+[ext_resource type="Texture2D" uid="uid://dwtfef52vowsd" path="res://UI_Assets/Cursors/default_cross.png" id="8_yqgwi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.83137256, 0.8156863, 0.78431374, 1)
@@ -263,6 +264,22 @@ layout_mode = 2
 
 [node name="InventoryBox4" parent="BottomBar/MarginContainer/HBoxContainer" unique_id=626868152 instance=ExtResource("7_h0pud")]
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=259226078]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_yqgwi")
 
 [connection signal="pressed" from="TopBar/MarginContainer/VBoxContainer/TitleBar/MarginContainer/HBoxContainer/Minimize" to="TopBar/MarginContainer/VBoxContainer/TitleBar/MarginContainer/HBoxContainer/Minimize" method="_on_pressed"]
 [connection signal="pressed" from="TopBar/MarginContainer/VBoxContainer/TitleBar/MarginContainer/HBoxContainer/Maximize" to="TopBar/MarginContainer/VBoxContainer/TitleBar/MarginContainer/HBoxContainer/Maximize" method="_on_pressed"]

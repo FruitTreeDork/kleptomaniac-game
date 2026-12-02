@@ -1,15 +1,15 @@
 [gd_scene format=4 uid="uid://bjap2q4jbf4a7"]
 
-[ext_resource type="PackedScene" uid="uid://jq8xhdqvk02b" path="res://Scenes/player/main_character.tscn" id="1_gv3r5"]
+[ext_resource type="PackedScene" uid="uid://jq8xhdqvk02b" path="res://Scenes/Player/main_character.tscn" id="1_gv3r5"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_kbjuv"]
-[ext_resource type="PackedScene" uid="uid://8foyldyj3lgb" path="res://Scenes/objects/bottle.tscn" id="2_kpu7f"]
-[ext_resource type="PackedScene" uid="uid://bf8jnfrx0g5tp" path="res://Scenes/objects/toxic_barrel.tscn" id="3_3n873"]
+[ext_resource type="PackedScene" uid="uid://8foyldyj3lgb" path="res://Scenes/Objects/bottle.tscn" id="2_kpu7f"]
+[ext_resource type="PackedScene" uid="uid://bf8jnfrx0g5tp" path="res://Scenes/Objects/toxic_barrel.tscn" id="3_3n873"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_msx0k"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_m0xqr"]
-[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/ui/Scenes/in_game_ui.tscn" id="7_kbjuv"]
+[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="7_kbjuv"]
 [ext_resource type="PackedScene" uid="uid://biiwit8qifeob" path="res://3D_Models/person.glb" id="8_msx0k"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
-[ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/door.tscn" id="11_nu6al"]
+[ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/Interactables/door.tscn" id="11_nu6al"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0xqr"]
 albedo_texture = ExtResource("4_m0xqr")
@@ -353,10 +353,13 @@ light_energy = 25.0
 [node name="enemy" parent="." unique_id=275048603 instance=ExtResource("10_sm5jj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2000003, 2.5000005, 5.8999996)
 
-[node name="door" parent="." unique_id=1334753335 instance=ExtResource("11_nu6al")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.99693406, 0.49831647, 13.526437)
+[node name="Door" parent="." unique_id=1334753335 instance=ExtResource("11_nu6al")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0258305, 0.4925834, 13.533344)
 
-[node name="HingeJoint3D" parent="door" index="3" unique_id=1923281104]
+[node name="TopHingeJoint3D" parent="Door" index="3" unique_id=1923281104]
 node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
 
-[editable path="door"]
+[node name="BottomHingeJoint3D" parent="Door" index="4" unique_id=683880202]
+node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
+
+[editable path="Door"]
