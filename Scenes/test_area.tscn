@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
 [ext_resource type="PackedScene" uid="uid://ddrms0ev2ydk1" path="res://Scenes/objects/waffle_iron.tscn" id="11_kdq2s"]
 [ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/Interactables/door.tscn" id="11_nu6al"]
+[ext_resource type="Script" uid="uid://lstx3lwwk76s" path="res://Scenes/objects/hoop_coll.gd" id="12_kdq2s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nu6al"]
 albedo_texture = ExtResource("4_m0xqr")
@@ -186,6 +187,11 @@ sky_material = SubResource("ProceduralSkyMaterial_3n873")
 [sub_resource type="Environment" id="Environment_yih1u"]
 background_mode = 2
 sky = SubResource("Sky_gv3r5")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yih1u"]
+size = Vector3(1, 0.4, 2.5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kdq2s"]
 
 [node name="test_area" type="Node3D" unique_id=190970809]
 
@@ -410,6 +416,22 @@ node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
 
 [node name="BottomHingeJoint3D" parent="Door2" index="4" unique_id=683880202]
 node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
+
+[node name="hoop_coll" type="Area3D" parent="." unique_id=1279133174]
+script = ExtResource("12_kdq2s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hoop_coll" unique_id=727883821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.3, 0.25)
+shape = SubResource("BoxShape3D_yih1u")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="hoop_coll" unique_id=1585325467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 4.6, 0.2)
+lifetime = 0.75
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_kdq2s")
+gravity = Vector3(0, 9.8, 0)
+linear_accel_min = -6.58
+linear_accel_max = 11.84
 
 [editable path="Door"]
 [editable path="Door2"]
