@@ -1,0 +1,121 @@
+[gd_scene format=4 uid="uid://c16ljrtw688bf"]
+
+[ext_resource type="Texture2D" uid="uid://c044cbapg276l" path="res://3D_Models/textures/table_2_Material Base Color.png" id="1_v5i0k"]
+[ext_resource type="Texture2D" uid="uid://c4fybq5bqifmh" path="res://3D_Models/textures/table_2_Cube.png" id="2_kl0hw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_355xy"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_v5i0k")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_e43pr"]
+_surfaces = [{
+"aabb": AABB(-2, 0.6, -1, 4, 0.19999999, 2),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_b23s2"]
+resource_name = "table_2_Cube"
+_surfaces = [{
+"aabb": AABB(-2, 0.6, -1, 4, 0.19999999, 2),
+"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P/9f/z//nwAA/5//P/9fAAD/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_355xy"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_e43pr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yopv"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = ExtResource("2_kl0hw")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7u233"]
+_surfaces = [{
+"aabb": AABB(-1.8000001, -0.7, -0.9, 3.6000001, 1.4, 1.8),
+"format": 34896613377,
+"index_count": 144,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYACAAJAAoACAALAAkACgAJAAwADAAJAAsACgANAAgADQALAAgACgAMAA4ACgAOAA0ADAALAA8ADgAMAA8ADQAPAAsADgAPAA0AEAARABIAEAATABEAEgARABQAFAARABMAEgAVABAAFQATABAAEgAUABYAEgAWABUAFAATABcAFgAUABcAFQAXABMAFgAXABUAGAAZABoAGAAbABkAHAAaABkAGwAcABkAHQAYABoAGwAYAB0AHAAeABoAHQAaAB4AGwAfABwAGwAdAB8AHwAeABwAHwAdAB4A"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("qeoAAMbxAACN4///G8cAAI3j/////wAAqeoAAFTVAAD/////G8cAAOL4AADG8QAA////////AADi+AAAVNUAAFUVAADG8QAAcRz//xvHAABVFQAAVNUAAHEc/////wAAAAD//xvHAAAcBwAAxvEAABwHAABU1QAAAAD/////AACp6gAAOA4AAI3j///jOAAAqeoAAKoqAACN4///AAAAAP/////jOAAA4vgAADgOAADi+AAAqioAAP////8AAAAAVRUAADgOAABxHP//4zgAAHEc//8AAAAAVRUAAKoqAAAAAP//4zgAABwHAAA4DgAAAAD//wAAAAAcBwAAqioAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_t3jdg"]
+resource_name = "table_2_Cube_001"
+_surfaces = [{
+"aabb": AABB(-1.8000001, -0.7, -0.9, 3.6000001, 1.4, 1.8),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8//1////+f/7//X/+//5////9f/7//n/9//1//f/+f/7//X/9//5//P/9f/z//n/9//1//P/+fAAD/XwAA/5//P/8f/3//X/8//x//P/9f/3//n/9//9//P/+f/z//3/9//1////+f/7//X/+//5////9f/7//n/9//1//f/+f/7//X/9//5//P/9f/z//n/9//1//P/+fAAD/XwAA/5//P/8f/3//X/8//x//P/9f/3//n/9//9//P/+f/z//3/9//1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 144,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkATABNAE4ATABPAE0AUABRAFIAUABTAFEAVABVAFYAVABXAFUAWABZAFoAWABbAFkAXABdAF4AXABfAF0A"),
+"material": SubResource("StandardMaterial3D_5yopv"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 96,
+"vertex_data": PackedByteArray("qeoAAMbxKNiN4///G8ek1Y3j/////1XVqeoAAFTVwdip6gAAVNXl/f////8bxwD+jeP//xvHBP7i+AAAVNXf/eL4AABU1cHU////////XNL/////G8cQ0uL4AADG8VPV4vgAAMbx88GN4/////+xvf///////ye9qeoAAMbx8cKp6gAAVNX/v+L4AADG8f+/4vgAAFTV/7+p6gAAxvH/v/////8bx///jeP///////+N4///G8f/////////////VRUAAMbxYi1xHP//G8f6KlUVAABU1e4tcRz/////qypVFQAAVNUBAgAA//8bxxwCHAcAAFTV+gFxHP//G8cfAhwHAABU1RYqAAD/////kCccBwAAxvGpKgAA//8bxz0nHAcAAMbx2UFxHP////+XPVUVAADG8ddCAAD/////DT1VFQAAVNUAABwHAADG8QAAVRUAAMbxAAAcBwAAVNUAAAAA//8bx/8/cRz//////z8AAP//////P3Ec//8bx/8/qeoAADgOFiqN4///4ziQJ6nqAACqKqkqjeP//wAAPSep6gAAqirZQf/////jOJc94vgAAKoq10KN4///4zgNPeL4AACqKmIt/////wAA+iri+AAAOA7uLf/////jOKsq4vgAADgOAQKN4///AAAcAqnqAAA4DvoB/////wAAHwKp6gAAqir/P+L4AAA4Dv8/qeoAADgO/z/i+AAAqir/P//////jOAAAjeP//wAAAAD/////AAAAAI3j///jOAAAVRUAADgOwdRxHP//4zhc0nEc//8AABDSVRUAAKoqU9VVFQAAqirzwQAA///jOLG9cRz//+M4J70cBwAAqirxwhwHAACqKijYAAD//wAApNUAAP//4zhV1RwHAAA4DsHYHAcAADgO5f1xHP//AAAA/gAA//8AAAT+VRUAADgO3/1VFQAAqir//xwHAAA4Dv//HAcAAKoq//9VFQAAOA7//wAA///jOP+/cRz//wAA/79xHP//4zj/vwAA//8AAP+/ntWk1rPSNNhT0mjYR9ZJ1p8/kEL4QlQ/ZUPsPtc+UUNJKFgtWCvsK7wrviuXJ6stQwTt+0AEffs/BG/7RAQF/AAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/AysULPcnfi28K74rlyerLZ1CrD9DP+lCZUPsPtc+UUME0wnY7NV61lPSaNhH1knWQASK+0QE+Ps/BG/7RAQF/P9//z//f/8//3//P/9//z////9/////f////3////9/BNMJ2OzVetZT0mjYR9ZJ1kAEivtEBPj7PwRv+0QEBfwDKxQs9yd+LbwrviuXJ6stnUKsP0M/6UJlQ+w+1z5RQwAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/SShYLVgr7Cu8K74rlyerLUME7ftABH37PwRv+0QEBfye1aTWs9I02FPSaNhH1knWnz+QQvhCVD9lQ+w+1z5RQ/9//z//f/8//3//P/9//z////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_7u233")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yih1u"]
+size = Vector3(4, 0.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfdir"]
+size = Vector3(0.4, 1.3000001, 0.4)
+
+[node name="table" type="RigidBody3D" unique_id=1198774100]
+collision_layer = 8
+collision_mask = 29
+mass = 500.0
+
+[node name="table" type="Node3D" parent="." unique_id=1930989064]
+
+[node name="Cube" type="MeshInstance3D" parent="table" unique_id=1273763139]
+mesh = SubResource("ArrayMesh_b23s2")
+
+[node name="Cube_001" type="MeshInstance3D" parent="table" unique_id=1454702558]
+mesh = SubResource("ArrayMesh_t3jdg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=621082932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_yih1u")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1977933303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5928388, -0.036833763, -0.70000005)
+shape = SubResource("BoxShape3D_bfdir")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1307245383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5928388, -0.036833763, 0.6999999)
+shape = SubResource("BoxShape3D_bfdir")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1287007684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6071613, -0.036833763, 0.6999999)
+shape = SubResource("BoxShape3D_bfdir")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=163626658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6071613, -0.036833763, -0.70000005)
+shape = SubResource("BoxShape3D_bfdir")

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ddrms0ev2ydk1" path="res://Scenes/objects/waffle_iron.tscn" id="11_kdq2s"]
 [ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/Interactables/door.tscn" id="11_nu6al"]
 [ext_resource type="Script" uid="uid://lstx3lwwk76s" path="res://Scenes/objects/hoop_coll.gd" id="12_kdq2s"]
+[ext_resource type="PackedScene" uid="uid://c16ljrtw688bf" path="res://Scenes/objects/table.tscn" id="13_6s2c6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nu6al"]
 albedo_texture = ExtResource("4_m0xqr")
@@ -432,6 +433,9 @@ mesh = SubResource("SphereMesh_kdq2s")
 gravity = Vector3(0, 9.8, 0)
 linear_accel_min = -6.58
 linear_accel_max = 11.84
+
+[node name="table" parent="." unique_id=1198774100 instance=ExtResource("13_6s2c6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
 
 [editable path="Door"]
 [editable path="Door2"]
