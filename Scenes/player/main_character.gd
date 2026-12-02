@@ -116,10 +116,10 @@ func _on_right_hand_area_body_entered(body: Node3D) -> void:
 	if body.is_in_group("objects") and body is object and !right_hand_item:
 		var held_object : object = body
 		if !held_object.obj_data.two_handed:
+			held_object.process_mode = Node.PROCESS_MODE_DISABLED
 			held_object.reparent(right_hand_obj)
 			held_object.position = held_object.obj_data.hand_offset
 			held_object.rotation = Vector3.ZERO
-			held_object.process_mode = Node.PROCESS_MODE_DISABLED
 			held_object.obj_data.in_hand = true
 			right_hand_item = held_object
 		elif !left_hand_item:
@@ -138,8 +138,8 @@ func _on_left_hand_area_body_entered(body: Node3D) -> void:
 	if body.is_in_group("objects") and body is object and !left_hand_item:
 		var held_object : object = body
 		if !held_object.obj_data.two_handed:
-			held_object.reparent(left_hand_obj)
 			held_object.process_mode = Node.PROCESS_MODE_DISABLED
+			held_object.reparent(left_hand_obj)
 			held_object.position = Vector3(-held_object.obj_data.hand_offset.x, held_object.obj_data.hand_offset.y, held_object.obj_data.hand_offset.z)
 			held_object.rotation = Vector3.ZERO
 			held_object.obj_data.in_hand = true
