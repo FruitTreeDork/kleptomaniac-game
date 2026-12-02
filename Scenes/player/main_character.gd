@@ -3,19 +3,26 @@ extends CharacterBody3D
 class_name player
 
 
-const HAND_STRENGTH: float = 25.0
-const SPEED : float = 5.0
+const ACCELERATION : float = 80.0
+const DECELERATION : float = 20.0
+const WALKING_SPEED : float = 5.0
+const RUNNING_SPEED : float = 10.0
 const JUMP_VELOCITY : float = 4.5
+
 const SENSITIVITY : float = 0.003
+
 const PUSH_FORCE : float = 2.0
 const MIN_THROW_VELOCITY = 1.5
 const MAX_THROW_VELOCITY = 15.0
+
 const HAND_SNAP_DISTANCE : float = 1.5
 const BODY_SNAP_DISTANCE : float = 1.0
 
 const ARM_BACK : float = 200
 
 var in_settings : bool = false
+
+var speed : float = 5.0
 
 var left_state : Dictionary = {
 	"throw_start": false,
@@ -77,6 +84,14 @@ func _unhandled_input(event: InputEvent) -> void:
 # Checks settings signal from the InGameUI scene if mouse cursor is activated
 func _on_settings_toggled(is_toggled: bool):
 	in_settings = is_toggled
+	for i in left_state:
+		left_state[i] = false
+	for i in right_state:
+		right_state[i] = false
+	left_hand_throw_timer.stop()
+	right_hand_throw_timer.stop()
+	left_hand_charge.value = 0.0
+	right_hand_charge.value = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -86,7 +101,9 @@ func _physics_process(delta: float) -> void:
 	
 	# If mouse cursor isn't activated, player input is allowed
 	if !in_settings:
-		HandleInput()
+		HandleInput(delta)
+	else:
+		HandlePlayerMovement(Vector3.ZERO, delta)
 	
 	move_and_slide()
 	
@@ -148,7 +165,7 @@ func HandleBodyFollow(delta: float) -> void:
 		physics_body.linear_velocity = Vector3.ZERO
 		return
 	
-	physics_body.linear_velocity = offset / delta + velocity
+	physics_body.linear_velocity = velocity + (offset / delta)
 
 
 # Handles the hand nodes following the camera
@@ -171,8 +188,8 @@ func HandleHandFollow(hand: RigidBody3D, marker: Marker3D, delta: float):
 
 
 # Handles all player input 
-func HandleInput():
-	HandleWASDInput()
+func HandleInput(delta: float):
+	HandleWASDInput(delta)
 	HandleJump()
 	HandleThrow(left_hand_item, left_hand_obj, left_hand_throw_timer, left_state, "left_click")
 	HandleThrow(right_hand_item, right_hand_obj, right_hand_throw_timer, right_state, "right_click")
@@ -186,15 +203,25 @@ func HandleInput():
 
 
 # Obtains the WASD Input Direction and Velocity for Player
-func HandleWASDInput():
+func HandleWASDInput(delta: float):
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	HandlePlayerMovement(direction, delta)
+
+
+func HandlePlayerMovement(direction: Vector3, delta: float):
+	var velocity_rate : float = 0.0
 	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity_rate = ACCELERATION
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		velocity_rate = DECELERATION
+	
+	var current_velocity : Vector2 = Vector2(velocity.x, velocity.z)
+	var goal_velocity : Vector2 = Vector2(direction.x, direction.z) * speed
+	current_velocity = current_velocity.move_toward(goal_velocity, velocity_rate * delta)
+	
+	velocity.x = current_velocity.x
+	velocity.z = current_velocity.y
 
 
 # Capturing Mouse Look for Player
