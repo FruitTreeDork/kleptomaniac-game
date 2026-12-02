@@ -101,10 +101,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15008765, 0, -0.50000006)
 [node name="two_handed_obj_pos" type="Node3D" parent="Hands/RightHand" unique_id=339519976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, -0.50000006)
 
-[node name="PinJoint3D" type="PinJoint3D" parent="Hands/RightHand/two_handed_obj_pos" unique_id=790865757]
-node_a = NodePath("../../../LeftHand")
-node_b = NodePath("../..")
-
 [node name="LeftHandThrowTimer" type="Timer" parent="Hands" unique_id=508491477]
 one_shot = true
 
