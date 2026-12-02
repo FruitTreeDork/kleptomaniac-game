@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jq8xhdqvk02b"]
 
-[ext_resource type="Script" uid="uid://dejdwrghi5coe" path="res://Scenes/Player/main_character.gd" id="1_smqvi"]
+[ext_resource type="Script" uid="uid://dejdwrghi5coe" path="res://Scenes/player/main_character.gd" id="1_smqvi"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bfdir"]
 
