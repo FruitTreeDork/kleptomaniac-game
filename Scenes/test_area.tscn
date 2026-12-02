@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://biiwit8qifeob" path="res://3D_Models/person.glb" id="8_msx0k"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
 [ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/Interactables/door.tscn" id="11_nu6al"]
+[ext_resource type="PackedScene" uid="uid://ddrms0ev2ydk1" path="res://Scenes/objects/waffle_iron.tscn" id="11_kdq2s"]
+[ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/door.tscn" id="11_nu6al"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0xqr"]
 albedo_texture = ExtResource("4_m0xqr")
@@ -325,6 +327,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39999998, 1, -4)
 
 [node name="toxic_barrel" parent="Objects" unique_id=1717803274 instance=ExtResource("3_3n873")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.475995, 1.8, -5.5053387)
+
+[node name="waffle_iron" parent="Objects" unique_id=208343959 instance=ExtResource("11_kdq2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, -5)
 
 [node name="Environment" type="Node3D" parent="." unique_id=516493056]
 
