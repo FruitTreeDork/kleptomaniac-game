@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://cb2gf1n14eejl"
+path="res://.godot/imported/playtest_map.map-6b5eaf64ff116bfccfb256263db78275.tres"
+
+[deps]
+
+source_file="res://trenchbroom/maps/playtest_map.map"
+dest_files=["res://.godot/imported/playtest_map.map-6b5eaf64ff116bfccfb256263db78275.tres"]
+
+[params]
+

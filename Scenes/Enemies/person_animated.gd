@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		self.rotate_y(1* delta)
 		animation_player.play("wave")
-		move_and_slide()
+		#move_and_slide()
 		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().name == "drizzle":
 			target_body = ray_cast_3d.get_collider()
 			state = walking
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			self.rotation.z = 0
 			var dir = global_position.direction_to(target_body.global_position)
 			velocity = dir * SPEED * delta
-			move_and_slide()
+			#move_and_slide()
 			animation_player.play("shmoving")
 			player_detected.emit(false)
 	elif state == too_close:
@@ -58,6 +58,7 @@ func _physics_process(delta: float) -> void:
 		animation_player.play("wave")
 		player_detected.emit(true)
 	elif state == dead:
+		velocity = Vector3.ZERO
 		default_col.disabled = true
 		animation_player.stop()
 		physical_bone_simulator_3d.process_mode = Node.PROCESS_MODE_INHERIT
@@ -72,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		#for i in self.get_slide_collision_count():
 			#print(self.get_slide_collision(i).get_collider())
 			#pass
+	move_and_slide()
 
 
 func _on_detection_area_body_entered(body: Node3D) -> void:

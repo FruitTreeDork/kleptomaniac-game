@@ -277,6 +277,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 [node name="Armature" type="Node3D" parent="person_animated_loop" unique_id=88757899]
 
 [node name="Skeleton3D" type="Skeleton3D" parent="person_animated_loop/Armature" unique_id=1930704945]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 bones/0/name = "hip"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, -0.9805807, 0.19611612, 0, -0.19611612, -0.9805807, 0, -0.3, 0)
@@ -391,9 +392,9 @@ skeleton = NodePath("..")
 [node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="person_animated_loop/Armature/Skeleton3D" unique_id=914604301]
 
 [node name="Physical Bone hip" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1978848632]
-transform = Transform3D(2, -1.8795012e-07, -2.7975455e-08, 6.429189e-08, 0.3922284, 1.9611621, -1.7881395e-07, -1.9611621, 0.3922284, -7.450812e-08, -0.5500026, -0.050000604)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9037143e-08, -2.9730703e-07, 0.1274768)
-body_offset = Transform3D(2, -1.8795012e-07, -2.7975455e-08, -2.797509e-08, 3.9339066e-06, -2, 1.8795018e-07, 2, 3.9339066e-06, -7.450812e-08, 0.2549536, 9.313226e-08)
+transform = Transform3D(2, -3.965224e-07, 1.4486702e-07, -6.429188e-08, 0.39222044, 1.9611638, -4.1723254e-07, -1.9611638, 0.39222044, -1.0523945e-07, -0.5500053, -0.05000209)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3385775e-08, -1.2759302e-06, 0.12747829)
+body_offset = Transform3D(2, -3.965224e-07, 1.4486702e-07, 1.448694e-07, 1.2040138e-05, -2, 3.9652147e-07, 2, 1.2040138e-05, -1.0523945e-07, 0.25495657, 1.0170043e-06)
 bone_name = "hip"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone hip" unique_id=2110733116]
@@ -401,10 +402,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_q11fx")
 
 [node name="Physical Bone thigh_L" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=78086955]
-transform = Transform3D(1.8973787, -2.3924793e-05, -0.6324193, 0.5731577, -0.8452309, 1.7196147, -0.2672907, -1.8126181, -0.8018547, 0.30000687, -1.6156781, 0.28036594)
+transform = Transform3D(1.8973863, -4.8093458e-05, -0.63239634, 0.57313085, -0.8452065, 1.7196357, -0.26729405, -1.8126297, -0.8018278, 0.30002537, -1.6156805, 0.2803764)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1538458e-05, 7.2652965e-06, 0.4743451)
-body_offset = Transform3D(2.0000002, -2.0474195e-05, 3.837794e-05, 3.84897e-05, -1.3291836e-05, -2, 2.0489097e-05, 2.0000002, -1.3291836e-05, 4.8726797e-06, 0.9486902, -8.225441e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5018606e-05, 1.938513e-05, 0.47435108)
+body_offset = Transform3D(2.0000002, -3.488362e-05, 6.260723e-05, 6.2689185e-05, -4.6491623e-05, -2.0000002, 3.4868717e-05, 2.0000005, -4.6610832e-05, 2.0340085e-05, 0.9487023, -1.6659498e-05)
 bone_name = "thigh_L"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -415,10 +416,10 @@ transform = Transform3D(1.0000006, -8.195639e-08, 1.3411045e-07, -7.450581e-09, 
 shape = SubResource("CapsuleShape3D_u6j0u")
 
 [node name="Physical Bone thigh_R" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1138995711]
-transform = Transform3D(1.8968655, -0.0016514021, 0.63395506, -0.5183987, 1.1471915, 1.5540961, -0.36491716, -1.6382763, 1.087606, -0.30000266, -1.53724, -0.6162295)
+transform = Transform3D(1.8963249, -0.0033640934, 0.6355635, -0.5187784, 1.1472226, 1.5539464, -0.36718023, -1.6382518, 1.0868808, -0.30000752, -1.537247, -0.6162477)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00037511883, -0.00011660906, 0.47434595)
-body_offset = Transform3D(1.9999992, -0.0015819371, 0.0015806705, 0.0015810877, 0.00047695637, -1.9999996, 0.0015816092, 1.9999994, 0.00047814846, 2.682209e-07, 0.9486924, 7.0035458e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00077798724, -0.00024165724, 0.47435385)
+body_offset = Transform3D(1.9999951, -0.0032192767, 0.0032768846, 0.0032785088, 0.0009810328, -1.9999974, 0.0032176673, 1.9999971, 0.0009862185, 7.8976154e-07, 0.9487093, 1.8000603e-05)
 bone_name = "thigh_R"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -429,9 +430,9 @@ transform = Transform3D(1, -8.195639e-08, -5.9604645e-08, 1.4901161e-08, 8.94069
 shape = SubResource("CapsuleShape3D_65011")
 
 [node name="Physical Bone spine" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1384380502]
-transform = Transform3D(2, 7.622514e-09, -1.372053e-07, -1.3741688e-07, 0.110939994, -1.9969207, 0, 1.9969207, 0.110939994, -1.7695129e-08, 0.60000414, -0.050000317)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9766505e-08, 5.4213345e-08, 0.450696)
-body_offset = Transform3D(2, 7.622514e-09, -1.372053e-07, -1.372053e-07, -2.9802322e-08, -2, -7.622516e-09, 2, -2.9802322e-08, -1.7695129e-08, 0.901392, -9.49949e-08)
+transform = Transform3D(2, -8.261538e-07, -1.7276417e-07, -1.266715e-07, 0.11093986, -1.9969207, 8.34465e-07, 1.9969207, 0.11093986, -4.190952e-08, 0.60000545, -0.050000444)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.988692e-08, 1.10511934e-07, 0.45069665)
+body_offset = Transform3D(2, -8.261538e-07, -1.7276417e-07, -1.7276425e-07, -1.6391277e-07, -2, 8.261538e-07, 2, -1.6391277e-07, -4.190952e-08, 0.9013933, -1.4714897e-07)
 bone_name = "spine"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone spine" unique_id=1988676173]
@@ -439,10 +440,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_vyhjr")
 
 [node name="Physical Bone shoulder_L" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=369739324]
-transform = Transform3D(-0.57469475, 8.6922273e-07, -1.915653, -1.9156529, -3.5410991e-07, 0.57469475, -8.940697e-08, 2, 9.3431714e-07, 0.5000057, 1.3499954, -0.09999667)
+transform = Transform3D(-0.5747001, 4.409651e-06, -1.9156513, -1.9156512, -5.632273e-06, 0.5747002, -4.1276217e-06, 2, 5.8421106e-06, 0.5000153, 1.3499936, -0.0999994)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5238566e-06, -1.7814681e-06, 0.26101106)
-body_offset = Transform3D(2.0000005, -7.0986596e-07, 7.1525534e-07, 6.556511e-07, 9.2789475e-07, -2.0000005, 7.152558e-07, 1.9999998, 9.1941615e-07, 2.861023e-06, 0.52202225, 3.322959e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4842043e-07, -1.0547953e-06, 0.26101592)
+body_offset = Transform3D(2.0000007, 3.328365e-06, -4.947188e-06, -4.947185e-06, 5.835679e-06, -2.0000005, -3.322959e-06, 1.9999998, 5.8272067e-06, 1.7881393e-06, 0.52203196, 5.8859587e-07)
 bone_name = "shoulder_L"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -453,10 +454,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_we06w")
 
 [node name="Physical Bone bicep_L" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1692719821]
-transform = Transform3D(-0.89443123, 3.5433527e-06, -1.7888525, -1.7888525, -1.5217859e-06, 0.89443123, 2.2351742e-07, 2, 3.8498342e-06, 1.500011, 0.94999933, -0.09891062)
+transform = Transform3D(-0.894437, 7.926405e-06, -1.7888495, -1.7888496, -2.5953923e-06, 0.89443696, 1.223452e-06, 2, 8.25028e-06, 1.5000335, 0.9500004, -0.098691374)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7870599e-06, -0.00054521917, 0.2795136)
-body_offset = Transform3D(2.0000002, -4.7340887e-07, -4.589558e-06, -4.529953e-06, 3.8516114e-06, -2, 4.772752e-07, 1.9999998, 3.8423327e-06, -4.2915344e-06, 0.5590272, 0.0010893643)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.170043e-06, -0.00065545837, 0.27952343)
+body_offset = Transform3D(2.0000002, -1.4733064e-06, -1.102686e-05, -1.0967255e-05, 8.252064e-06, -2, 1.4772096e-06, 1.9999998, 8.242778e-06, -1.5258789e-05, 0.55904686, 0.0013086125)
 bone_name = "bicep_L"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -467,10 +468,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_hs0du")
 
 [node name="Physical Bone forearm_L" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1250059591]
-transform = Transform3D(-0.89443994, -6.518543e-06, -1.788848, -1.7888482, 4.5805987e-06, 0.8944399, 1.1817751e-06, 2, -7.878876e-06, 2.4000065, 0.49997732, -0.09999859)
+transform = Transform3D(-0.89444685, -1.2135702e-05, -1.7888446, -1.7888447, 4.81851e-06, 0.8944468, -1.117587e-06, 2, -1.3009392e-05, 2.4000401, 0.49997467, -0.10010116)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1095246e-06, 1.8885822e-07, 0.22361481)
-body_offset = Transform3D(2, -1.8315715e-06, -1.4245507e-05, -1.41859055e-05, -7.877092e-06, -2, 1.8353728e-06, 1.9999998, -7.8863795e-06, 1.7404556e-05, 0.44722962, 1.385808e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.50781e-08, 5.2044936e-05, 0.22363043)
+body_offset = Transform3D(2, 4.6770316e-07, -2.199411e-05, -2.193451e-05, -1.3007629e-05, -2, -4.639889e-07, 1.9999998, -1.3016898e-05, 4.7683716e-06, 0.44726086, -0.000101178885)
 bone_name = "forearm_L"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -481,10 +482,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_srgau")
 
 [node name="Physical Bone shoulder_R" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1033792899]
-transform = Transform3D(-0.57469344, -1.1936683e-06, 1.9156533, 1.9156533, -9.648321e-07, 0.57469344, 5.8114534e-07, 2, 1.4205687e-06, -0.50000525, 1.3500062, -0.10000123)
+transform = Transform3D(-0.57470137, -4.2354873e-06, 1.915651, 1.9156508, 2.1674996e-06, 0.5747014, -3.2931566e-06, 2, 3.4340253e-06, -0.5000109, 1.3500123, -0.09999899)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4154546e-06, 4.349516e-07, 0.26100928)
-body_offset = Transform3D(2.0000005, 2.1812872e-07, -2.1457668e-06, -2.0861626e-06, 1.4141469e-06, -2.0000005, -2.2351753e-07, 1.9999998, 1.4056683e-06, 7.390976e-06, 0.5220187, -1.2367964e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2077395e-06, -9.491455e-07, 0.26101112)
+body_offset = Transform3D(2.0000005, 4.092419e-06, 6.258489e-06, 6.1988826e-06, 3.4276136e-06, -2.0000005, -4.097819e-06, 1.9999998, 3.4191212e-06, 1.4781952e-05, 0.52202237, 1.0058284e-06)
 bone_name = "shoulder_R"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -495,10 +496,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_68b4t")
 
 [node name="Physical Bone bicep_R" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1409332625]
-transform = Transform3D(-0.8944352, -1.494421e-06, 1.7888503, 1.7888504, -3.546106e-06, 0.89443517, 2.5033953e-06, 2, 2.9225284e-06, -1.5000095, 0.9499972, -0.098911606)
+transform = Transform3D(-0.8944456, -2.6508774e-06, 1.7888453, 1.7888452, -4.7706308e-06, 0.89444566, 3.0814267e-06, 2, 4.5045394e-06, -1.500154, 0.9499276, -0.09867528)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.109591e-06, -0.0005445978, 0.2795134)
-body_offset = Transform3D(2.0000005, -2.2535087e-06, 9.119511e-06, 9.119511e-06, 2.9242947e-06, -2.0000002, 2.2496374e-06, 2, 2.9150274e-06, 1.66893e-06, 0.55902684, 0.0010883808)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9272185e-06, -0.00066298153, 0.27959353)
+body_offset = Transform3D(2.0000005, -2.8315744e-06, 2.0742416e-05, 2.0742416e-05, 4.5062848e-06, -2.0000005, 2.8276693e-06, 2, 4.497037e-06, 4.053116e-06, 0.5591872, 0.0013247058)
 bone_name = "bicep_R"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
@@ -509,10 +510,10 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_rdypv")
 
 [node name="Physical Bone forearm_R" type="PhysicalBone3D" parent="person_animated_loop/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=40469719]
-transform = Transform3D(-0.8944294, 1.7291213e-06, 1.7888533, 1.7888534, -7.681181e-07, 0.8944293, 1.4603138e-06, 2, -1.2030586e-06, -2.400021, 0.5000013, -0.09999907)
+transform = Transform3D(-0.8944362, 6.8880013e-06, 1.78885, 1.78885, 1.744719e-06, 0.8944362, 1.5199184e-06, 2, -6.9410703e-06, -2.4000325, 0.50000226, -0.100115165)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.525108e-06, -3.1913305e-07, 0.22361591)
-body_offset = Transform3D(2, -8.105722e-07, 2.5033946e-06, 2.503395e-06, -1.2012836e-06, -2.0000002, 8.067157e-07, 1.9999998, -1.2105593e-06, 1.04904175e-05, 0.4472319, 9.0897083e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.358367e-06, 5.8366197e-05, 0.22362083)
+body_offset = Transform3D(2, -8.7014314e-07, 1.0132787e-05, 1.013279e-05, -6.939301e-06, -2, 8.6632036e-07, 1.9999998, -6.9485727e-06, 1.6450882e-05, 0.44724166, -0.000115178525)
 bone_name = "forearm_R"
 joint_constraints/bias = 0.3
 joint_constraints/damping = 1.0
