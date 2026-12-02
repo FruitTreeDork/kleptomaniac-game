@@ -84,14 +84,14 @@ bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, -6.27833e-07, -6.27833e-07, 0, -1, 0, 1, 0, 0, 0, -0.90000004)
 bones/0/enabled = true
 bones/0/position = Vector3(0, 0, -0.90000004)
-bones/0/rotation = Quaternion(0.7071068, -2.219725e-07, -2.219725e-07, 0.7071068)
+bones/0/rotation = Quaternion(0.6136188, -2.199919e-07, -2.2050236e-07, 0.78960246)
 bones/0/scale = Vector3(1, 1, 1)
 bones/1/name = "Bone.001"
 bones/1/parent = -1
 bones/1/rest = Transform3D(-1, -2.4158445e-13, 8.6624897e-07, 8.305604e-07, 0.28408787, 0.95879537, -2.4609184e-07, 0.95879793, -0.2840871, 0, 0, -0.90000004)
 bones/1/enabled = true
 bones/1/position = Vector3(0, 0, -0.90000004)
-bones/1/rotation = Quaternion(1.4439991e-08, 0.9994441, 0.03333956, 4.3288418e-07)
+bones/1/rotation = Quaternion(2.6410575e-07, 0.79258233, 0.60976505, 3.4328636e-07)
 bones/1/scale = Vector3(1, 0.9999997, 0.999997)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh/Skeleton3D" unique_id=1399587785]
@@ -100,7 +100,7 @@ skin = SubResource("Skin_hl5we")
 skeleton = NodePath("..")
 
 [node name="TopLidBoneAttachment3D" type="BoneAttachment3D" parent="Mesh/Skeleton3D" unique_id=420816273]
-transform = Transform3D(-0.9999999, -4.067856e-13, 8.662473e-07, 5.7728258e-08, 0.9977766, 0.066641845, -8.6432414e-07, 0.06664202, -0.9977739, 0, 0, -0.90000004)
+transform = Transform3D(-0.9999999, 3.041122e-12, 8.662476e-07, 8.37299e-07, 0.2563732, 0.96657497, -2.2208044e-07, 0.96657753, -0.2563724, 0, 0, -0.90000004)
 bone_name = "Bone.001"
 bone_idx = 1
 
@@ -109,7 +109,7 @@ transform = Transform3D(1, 8.662491e-07, -8.662488e-07, -8.6624897e-07, -2.98023
 remote_path = NodePath("../../../../TopLidCollisionShape3D")
 
 [node name="BottomLidBoneAttachment3D2" type="BoneAttachment3D" parent="Mesh/Skeleton3D" unique_id=454166171]
-transform = Transform3D(1, 0, -6.27833e-07, -6.27833e-07, 0, -1, 0, 1, 0, 0, 0, -0.90000004)
+transform = Transform3D(1, 7.823607e-08, -6.180211e-07, -6.182007e-07, 0.24694395, -0.9690298, 7.68035e-08, 0.9690298, 0.24694395, 0, 0, -0.90000004)
 bone_name = "Bone"
 bone_idx = 0
 
@@ -122,9 +122,9 @@ libraries/ = SubResource("AnimationLibrary_qwak4")
 script = ExtResource("3_ub2yo")
 
 [node name="TopLidCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1382559634]
-transform = Transform3D(-0.49999994, -8.242296e-13, 4.3312454e-07, -4.3216158e-07, 0.033320908, -0.4988883, -2.8866054e-08, -0.49888694, -0.033320997, -1.612932e-12, 0.46235022, -0.50833654)
+transform = Transform3D(-0.49999994, -6.82121e-13, 4.3312284e-07, -1.110393e-07, 0.48328748, -0.12818661, -4.1864746e-07, -0.12818621, -0.48328876, -7.1054274e-15, 0.20331767, -0.030675799)
 shape = SubResource("CylinderShape3D_5v6xn")
 
 [node name="BottomLidCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1980291119]
-transform = Transform3D(0.5, 0, -3.139165e-07, 0, 0.5, 2.1855694e-08, 3.139165e-07, -2.1855694e-08, 0.5, 0, -0.06692508, 0.013104439)
+transform = Transform3D(0.5, -4.9059565e-09, -2.7479848e-07, 7.261386e-08, 0.4845149, 0.123472, 2.650764e-07, -0.123472, 0.4845149, 3.6888135e-08, 0.049508452, 0.01528874)
 shape = SubResource("CylinderShape3D_5v6xn")
