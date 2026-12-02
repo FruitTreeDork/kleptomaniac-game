@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jq8xhdqvk02b"]
 
 [ext_resource type="Script" uid="uid://dejdwrghi5coe" path="res://Scenes/player/main_character.gd" id="1_smqvi"]
+[ext_resource type="FontFile" uid="uid://bo4rfv0w5bfxg" path="res://UI_Assets/Fonts/TAHOMA.TTF" id="2_3p8rt"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bfdir"]
 
@@ -20,6 +21,22 @@ radius = 0.2569116
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3p8rt"]
 points = PackedVector3Array(0.14462501, 0.13781738, 0.5, 0.14462501, -0.13781738, 0.5, 0.14462501, 0.13781738, -0.5, -0.14465332, 0.13781738, 0.5, -0.14465332, -0.13781738, 0.5, 0.14462501, -0.13781738, -0.5, -0.14465332, 0.13781738, -0.5, -0.14465332, -0.13781738, -0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_teydi"]
+bg_color = Color(0.83137256, 0.8156863, 0.78431374, 1)
+
+[sub_resource type="Gradient" id="Gradient_kl83r"]
+colors = PackedColorArray(0.105882354, 0.1764706, 0.34117648, 1, 0.6862745, 0.7882353, 0.87058824, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kg5te"]
+gradient = SubResource("Gradient_kl83r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ug2qq"]
+texture = SubResource("GradientTexture2D_kg5te")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p8rt"]
+bg_color = Color(0.83137256, 0.8156863, 0.78431374, 1)
+shadow_color = Color(0, 0, 0, 0.23529412)
 
 [node name="drizzle" type="CharacterBody3D" unique_id=166496182 groups=["player"]]
 collision_layer = 2
@@ -103,9 +120,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15008765, 0, -0.50000006)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, -0.50000006)
 
 [node name="LeftHandThrowTimer" type="Timer" parent="Hands" unique_id=508491477]
+wait_time = 0.5
 one_shot = true
 
 [node name="RightHandThrowTimer" type="Timer" parent="Hands" unique_id=367829882]
+wait_time = 0.5
 one_shot = true
 
 [node name="Head" type="Node3D" parent="." unique_id=642812763]
@@ -123,17 +142,89 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, -0.4, -1)
 
 [node name="left_hand_charge" type="ProgressBar" parent="." unique_id=1727795682]
 offset_left = 64.0
-offset_top = 600.0
+offset_top = 584.0
 offset_right = 224.0
-offset_bottom = 627.0
-max_value = 1.0
+offset_bottom = 611.0
+max_value = 0.5
 
 [node name="right_hand_charge" type="ProgressBar" parent="." unique_id=628763471]
 offset_left = 1056.0
-offset_top = 600.0
+offset_top = 584.0
 offset_right = 1216.0
-offset_bottom = 627.0
-max_value = 1.0
+offset_bottom = 611.0
+max_value = 0.5
+
+[node name="ExposureBar" type="ProgressBar" parent="." unique_id=1798035224]
+offset_left = 76.36527
+offset_top = 395.0
+offset_right = 275.58368
+offset_bottom = 492.6389
+rotation = -1.5707964
+show_percentage = false
+
+[node name="TopBar" type="PanelContainer" parent="." unique_id=1688776219]
+offset_left = 73.0
+offset_top = 154.0
+offset_right = 181.0
+offset_bottom = 196.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_teydi")
+
+[node name="MarginContainer" type="MarginContainer" parent="TopBar" unique_id=1671578017]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TitleBar" type="Panel" parent="TopBar/MarginContainer" unique_id=367628157]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ug2qq")
+
+[node name="MarginContainer" type="MarginContainer" parent="TopBar/MarginContainer/TitleBar" unique_id=712877512]
+layout_mode = 0
+offset_right = 86.0
+offset_bottom = 20.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TopBar/MarginContainer/TitleBar/MarginContainer" unique_id=1229118639]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_3p8rt")
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+text = "[b]Exposure[/b]"
+
+[node name="LeftBar" type="Panel" parent="." unique_id=2064828005]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 196.0
+offset_right = 83.0
+offset_bottom = -325.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3p8rt")
+
+[node name="LeftBar2" type="Panel" parent="." unique_id=227701224]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 171.0
+offset_top = 196.0
+offset_right = 181.0
+offset_bottom = -325.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3p8rt")
+
+[node name="LeftBar3" type="Panel" parent="." unique_id=1563596450]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 405.0
+offset_right = 83.0
+offset_bottom = -206.97186
+grow_vertical = 2
+rotation = -1.5707964
+theme_override_styles/panel = SubResource("StyleBoxFlat_3p8rt")
 
 [connection signal="body_entered" from="Hands/LeftHand/LeftHandArea" to="." method="_on_left_hand_area_body_entered"]
 [connection signal="body_entered" from="Hands/RightHand/RightHandArea" to="." method="_on_right_hand_area_body_entered"]
