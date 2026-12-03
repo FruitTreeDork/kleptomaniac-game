@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgdq1w6r0c117"]
+
+[ext_resource type="Texture2D" uid="uid://ssl1ec1ji6xv" path="res://addons/func_godot/textures/wood.png" id="1_33n8a"]
+
+[resource]
+albedo_texture = ExtResource("1_33n8a")
+metallic_specular = 0.0
+texture_filter = 2
