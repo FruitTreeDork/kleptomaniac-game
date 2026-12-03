@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bf8jnfrx0g5tp" path="res://Scenes/objects/toxic_barrel.tscn" id="3_3n873"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_msx0k"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_m0xqr"]
-[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/ui/Scenes/in_game_ui.tscn" id="7_kbjuv"]
+[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="7_kbjuv"]
 [ext_resource type="PackedScene" uid="uid://biiwit8qifeob" path="res://3D_Models/person.glb" id="8_msx0k"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
 [ext_resource type="PackedScene" uid="uid://ddrms0ev2ydk1" path="res://Scenes/objects/waffle_iron.tscn" id="11_kdq2s"]
@@ -420,6 +420,8 @@ node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
 node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
 
 [node name="hoop_coll" type="Area3D" parent="." unique_id=1279133174]
+collision_layer = 29
+collision_mask = 29
 script = ExtResource("12_kdq2s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hoop_coll" unique_id=727883821]
@@ -427,16 +429,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.3, 0.25)
 shape = SubResource("BoxShape3D_yih1u")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="hoop_coll" unique_id=1585325467]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 4.6, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 4.6, 0.2)
+emitting = false
+amount = 16
 lifetime = 0.75
+one_shot = true
 explosiveness = 1.0
 mesh = SubResource("SphereMesh_kdq2s")
+direction = Vector3(0, 0, 0)
+spread = 180.0
 gravity = Vector3(0, 9.8, 0)
+initial_velocity_max = 10.0
+angular_velocity_min = -559.71
+angular_velocity_max = -540.76
 linear_accel_min = -6.58
 linear_accel_max = 11.84
+scale_amount_min = 0.25
 
 [node name="table" parent="." unique_id=1198774100 instance=ExtResource("13_6s2c6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+
+[connection signal="body_entered" from="hoop_coll" to="hoop_coll" method="_on_body_entered"]
 
 [editable path="Door"]
 [editable path="Door2"]

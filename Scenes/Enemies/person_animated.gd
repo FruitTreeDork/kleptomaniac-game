@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 			animation_player.play("shmoving")
 			player_detected.emit(false)
 	elif state == too_close:
+		velocity = Vector3.ZERO
 		self.look_at(target_body.position)
 		self.rotation.x = 0
 		self.rotation.z = 0

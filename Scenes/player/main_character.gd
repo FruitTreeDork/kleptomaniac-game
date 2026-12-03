@@ -76,7 +76,8 @@ var right_hand_item : object
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	ingame_ui.settings_toggled.connect(_on_settings_toggled)
-	enemy.player_detected.connect(_on_player_detected)
+	if enemy:
+		enemy.player_detected.connect(_on_player_detected)
 	physics_body.add_collision_exception_with(self)
 	for hand in [left_hand, right_hand]:
 		hand.add_collision_exception_with(self)
