@@ -188,6 +188,8 @@ sky_material = SubResource("ProceduralSkyMaterial_3n873")
 [sub_resource type="Environment" id="Environment_yih1u"]
 background_mode = 2
 sky = SubResource("Sky_gv3r5")
+fog_enabled = true
+fog_light_color = Color(0.58031976, 0.5309, 0.39043647, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yih1u"]
 size = Vector3(1, 0.4, 2.5)
