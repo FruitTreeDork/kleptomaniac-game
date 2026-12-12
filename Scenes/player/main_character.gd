@@ -176,7 +176,7 @@ func _on_left_hand_area_body_entered(body: Node3D) -> void:
 
 
 func HandleBodyFollow(delta: float) -> void:
-	var offset := global_position - physics_body.global_position
+	var offset = global_position - physics_body.global_position
 	
 	# Teleports the body back if it gets caught by a wall or object
 	if offset.length() > BODY_SNAP_DISTANCE:
@@ -223,8 +223,8 @@ func HandleInput(delta: float):
 
 # Obtains the WASD Input Direction and Velocity for Player
 func HandleWASDInput(delta: float):
-	var input_dir := Input.get_vector("left", "right", "up", "down")
-	var direction := (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var input_dir = Input.get_vector("left", "right", "up", "down")
+	var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var camera_tilt = deg_to_rad(-input_dir.x * tilt_amount)
 	camera.rotation.z = lerp_angle(camera.rotation.z, camera_tilt, tilt_speed * delta)
 	camera.fov = lerp(camera.fov, curr_fov, 6 * delta)
