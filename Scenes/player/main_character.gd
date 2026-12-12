@@ -24,14 +24,15 @@ const BODY_SNAP_DISTANCE : float = 1.0
 
 const ARM_BACK : float = 200
 
-var tilt_amount: float = 1.0
-var tilt_speed: float = 10.0
-
+var curr_speed : float = 5.0
 var curr_fov = 90.0
+var sprinting : bool = false
+var toggle_sprint : bool = false
 
 var in_settings : bool = false
 
-var curr_speed : float = 5.0
+var tilt_amount: float = 1.0
+var tilt_speed: float = 10.0
 
 var left_state : Dictionary = {
 	"throw_start": false,
@@ -232,7 +233,20 @@ func HandleWASDInput(delta: float):
 
 func HandlePlayerMovement(direction: Vector3, delta: float):
 	
-	if Input.is_action_pressed("sprint"):
+	if toggle_sprint:
+		if Input.is_action_just_pressed("sprint"):
+			sprinting = !sprinting
+	else:
+		if Input.is_action_just_pressed("sprint"):
+			sprinting = true
+			curr_speed = SPRINTING_SPEED
+			curr_fov = SPRINTING_FOV
+		elif Input.is_action_just_released("sprint"):
+			sprinting = false
+			curr_speed = WALKING_SPEED
+			curr_fov = WALKING_FOV
+	
+	if sprinting:
 		curr_speed = SPRINTING_SPEED
 		curr_fov = SPRINTING_FOV
 	else:
