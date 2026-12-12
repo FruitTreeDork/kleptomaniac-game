@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jq8xhdqvk02b"]
 
-[ext_resource type="Script" uid="uid://dejdwrghi5coe" path="res://Scenes/Player/main_character.gd" id="1_smqvi"]
+[ext_resource type="Script" uid="uid://dejdwrghi5coe" path="res://Scenes/player/main_character.gd" id="1_smqvi"]
 [ext_resource type="FontFile" uid="uid://bo4rfv0w5bfxg" path="res://UI_Assets/Fonts/TAHOMA.TTF" id="2_3p8rt"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bfdir"]
