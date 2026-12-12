@@ -8,9 +8,11 @@ var player_detected : bool = false
 const ACCELERATION : float = 80.0
 const DECELERATION : float = 20.0
 const WALKING_SPEED : float = 5.0
-const RUNNING_SPEED : float = 10.0
+const SPRINTING_SPEED : float = 8.0
 const JUMP_VELOCITY : float = 4.5
 
+const WALKING_FOV = 90.0
+const SPRINTING_FOV = 100.0
 const SENSITIVITY : float = 0.003
 
 const PUSH_FORCE : float = 2.0
@@ -22,9 +24,14 @@ const BODY_SNAP_DISTANCE : float = 1.0
 
 const ARM_BACK : float = 200
 
+var tilt_amount: float = 1.0
+var tilt_speed: float = 10.0
+
+var curr_fov = 90.0
+
 var in_settings : bool = false
 
-var speed : float = 5.0
+var curr_speed : float = 5.0
 
 var left_state : Dictionary = {
 	"throw_start": false,
@@ -217,10 +224,21 @@ func HandleInput(delta: float):
 func HandleWASDInput(delta: float):
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var camera_tilt = deg_to_rad(-input_dir.x * tilt_amount)
+	camera.rotation.z = lerp_angle(camera.rotation.z, camera_tilt, tilt_speed * delta)
+	camera.fov = lerp(camera.fov, curr_fov, 6 * delta)
 	HandlePlayerMovement(direction, delta)
 
 
 func HandlePlayerMovement(direction: Vector3, delta: float):
+	
+	if Input.is_action_pressed("sprint"):
+		curr_speed = SPRINTING_SPEED
+		curr_fov = SPRINTING_FOV
+	else:
+		curr_speed = WALKING_SPEED
+		curr_fov = WALKING_FOV
+	
 	var velocity_rate : float = 0.0
 	if direction:
 		velocity_rate = ACCELERATION
@@ -228,7 +246,7 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 		velocity_rate = DECELERATION
 	
 	var current_velocity : Vector2 = Vector2(velocity.x, velocity.z)
-	var goal_velocity : Vector2 = Vector2(direction.x, direction.z) * speed
+	var goal_velocity : Vector2 = Vector2(direction.x, direction.z) * curr_speed
 	current_velocity = current_velocity.move_toward(goal_velocity, velocity_rate * delta)
 	
 	velocity.x = current_velocity.x
