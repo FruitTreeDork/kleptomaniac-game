@@ -368,6 +368,7 @@ func HandleThrow(hand_item, hand_obj, hand_throw_timer : Timer, state : Dictiona
 			if state.throwing:
 				var throw_velocity = (hand_throw_timer.wait_time - hand_throw_timer.time_left) * 30
 				hand_item.Throw(camera, throw_velocity)
+				hand_item.obj_data.thrown = true
 				RemoveItem(hand_obj, hand_item)
 			elif state.interacting:
 				hand_item.Interact()

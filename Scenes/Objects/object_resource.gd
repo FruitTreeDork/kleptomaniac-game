@@ -9,7 +9,8 @@ class_name object_resource
 @export var two_handed : bool
 @export var throwable : bool
 @export var stackable : bool
-@export var breaking_point : int
+@export var thrown : bool
+@export var durrability : int = -1
 @export var in_hand : bool
 @export var hand_offset : Vector3
 @export var description : String
