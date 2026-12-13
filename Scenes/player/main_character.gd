@@ -9,6 +9,7 @@ const ACCELERATION : float = 80.0
 const DECELERATION : float = 20.0
 const WALKING_SPEED : float = 5.0
 const SPRINTING_SPEED : float = 8.0
+const CROUCHING_SPEED : float = 3.0
 const JUMP_VELOCITY : float = 4.5
 
 const WALKING_FOV = 90.0
@@ -23,11 +24,15 @@ const HAND_SNAP_DISTANCE : float = 1.5
 const BODY_SNAP_DISTANCE : float = 1.0
 
 const ARM_BACK : float = 200
+const WALKING_DEPTH : float = 0.0
+const CROUCHING_DEPTH : float = -0.8
 
 var curr_speed : float = 5.0
 var curr_fov = 90.0
 var sprinting : bool = false
+var crouching : bool = false
 var toggle_sprint : bool = false
+var toggle_crouch : bool = false
 
 var in_settings : bool = false
 
@@ -47,6 +52,14 @@ var right_state : Dictionary = {
 
 var left_hand_item : object
 var right_hand_item : object
+
+@onready var physics_body : RigidBody3D = $PhysicsBody
+@onready var walking_physics_body_coll : CollisionShape3D = $PhysicsBody/WalkingCollisionShape3D
+@onready var crouching_physics_body_coll : CollisionShape3D = $PhysicsBody/CrouchingCollisionShape3D
+
+
+@onready var walking_body_coll : CollisionShape3D = $WalkingCollisionShape3D
+@onready var crouching_body_coll : CollisionShape3D = $CrouchingCollisionShape3D
 
 @onready var head : Node3D = $Head
 @onready var camera : Camera3D = $Head/Camera3D
@@ -74,8 +87,6 @@ var right_hand_item : object
 @onready var right_hand_charge : ProgressBar = $right_hand_charge
 
 @onready var exposure_bar : ProgressBar = $ExposureBar
-
-@onready var physics_body : RigidBody3D = $PhysicsBody
 
 @export var ingame_ui: Control
 @export var enemy : CharacterBody3D
@@ -232,6 +243,14 @@ func HandleWASDInput(delta: float):
 
 
 func HandlePlayerMovement(direction: Vector3, delta: float):
+	if toggle_crouch:
+		if Input.is_action_pressed("crouch"):
+			crouching = !crouching
+	else:
+		if Input.is_action_just_pressed("crouch"):
+			crouching = true
+		elif Input.is_action_just_released("crouch"):
+			crouching = false
 	
 	if toggle_sprint:
 		if Input.is_action_just_pressed("sprint"):
@@ -239,19 +258,33 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 	else:
 		if Input.is_action_just_pressed("sprint"):
 			sprinting = true
-			curr_speed = SPRINTING_SPEED
-			curr_fov = SPRINTING_FOV
 		elif Input.is_action_just_released("sprint"):
 			sprinting = false
-			curr_speed = WALKING_SPEED
-			curr_fov = WALKING_FOV
 	
-	if sprinting:
+	if crouching:
+		curr_speed = CROUCHING_SPEED
+		curr_fov = WALKING_FOV
+		head.position.y = lerp(head.position.y, CROUCHING_DEPTH, 10 * delta)
+		walking_body_coll.disabled = true
+		walking_physics_body_coll.disabled = true
+		crouching_body_coll.disabled = false
+		crouching_physics_body_coll.disabled = false
+	elif sprinting:
 		curr_speed = SPRINTING_SPEED
 		curr_fov = SPRINTING_FOV
+		head.position.y = lerp(head.position.y, WALKING_DEPTH, 10 * delta)
+		walking_body_coll.disabled = false
+		walking_physics_body_coll.disabled = false
+		crouching_body_coll.disabled = true
+		crouching_physics_body_coll.disabled = true
 	else:
 		curr_speed = WALKING_SPEED
 		curr_fov = WALKING_FOV
+		head.position.y = lerp(head.position.y, WALKING_DEPTH, 10 * delta)
+		walking_body_coll.disabled = false
+		walking_physics_body_coll.disabled = false
+		crouching_body_coll.disabled = true
+		crouching_physics_body_coll.disabled = true
 	
 	var velocity_rate : float = 0.0
 	if direction:

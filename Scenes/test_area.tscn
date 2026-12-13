@@ -188,6 +188,7 @@ sky_material = SubResource("ProceduralSkyMaterial_3n873")
 [sub_resource type="Environment" id="Environment_yih1u"]
 background_mode = 2
 sky = SubResource("Sky_gv3r5")
+ssao_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.58031976, 0.5309, 0.39043647, 1)
 
@@ -388,7 +389,8 @@ spot_range = 8.675457
 environment = SubResource("Environment_yih1u")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=801795581]
-transform = Transform3D(1, 0, 0, 0, 0.037742916, 0.9992875, 0, -0.9992875, 0.037742916, 0, 4.889866, 0)
+transform = Transform3D(0.9659258, 0.18978973, 0.17597486, 0, -0.6799147, 0.73329127, 0.25881907, -0.708305, -0.6567472, 0, 4.889866, 0)
+light_color = Color(1, 1, 0.6666667, 1)
 shadow_enabled = true
 
 [node name="InGameUi" parent="." unique_id=1488047598 instance=ExtResource("7_kbjuv")]
@@ -449,7 +451,7 @@ linear_accel_max = 11.84
 scale_amount_min = 0.25
 
 [node name="table" parent="." unique_id=1198774100 instance=ExtResource("13_6s2c6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2762823, 0)
 
 [connection signal="body_entered" from="hoop_coll" to="hoop_coll" method="_on_body_entered"]
 

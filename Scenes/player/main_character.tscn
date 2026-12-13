@@ -8,7 +8,14 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yih1u"]
 radius = 0.45
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5v6xn"]
+radius = 0.45
+height = 1.2
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_smqvi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_te7la"]
+height = 1.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_22vlk"]
 size = Vector3(0.28930664, 0.27563477, 1)
@@ -47,8 +54,13 @@ script = ExtResource("1_smqvi")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=866735914]
 mesh = SubResource("CapsuleMesh_bfdir")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1108765387]
+[node name="WalkingCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1108765387]
 shape = SubResource("CapsuleShape3D_yih1u")
+
+[node name="CrouchingCollisionShape3D" type="CollisionShape3D" parent="." unique_id=536575850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+shape = SubResource("CapsuleShape3D_5v6xn")
+disabled = true
 
 [node name="PhysicsBody" type="RigidBody3D" parent="." unique_id=1407844513]
 top_level = true
@@ -58,8 +70,13 @@ mass = 85.0
 gravity_scale = 0.0
 lock_rotation = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=2061407779]
+[node name="WalkingCollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=2061407779]
 shape = SubResource("CapsuleShape3D_smqvi")
+
+[node name="CrouchingCollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=1260929151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+shape = SubResource("CapsuleShape3D_te7la")
+disabled = true
 
 [node name="Hands" type="Node3D" parent="." unique_id=1594092662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2897523, 0)
