@@ -32,6 +32,7 @@ var crouching : bool = false
 var toggle_sprint : bool = false
 var toggle_crouch : bool = false
 
+var is_crouching : bool = false
 var in_settings : bool = false
 
 var tilt_amount: float = 1.0
@@ -255,29 +256,25 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 		elif Input.is_action_just_released("sprint"):
 			sprinting = false
 	
-	if crouching:
+	if crouching or (is_crouching and crouch_detection.is_colliding()):
+		is_crouching = true
 		curr_speed = CROUCHING_SPEED
 		curr_fov = WALKING_FOV
-		head.position.y = lerp(head.position.y, CROUCHING_DEPTH, 10 * delta)
+		head.position.y = lerp(head.position.y, CROUCHING_DEPTH, 6 * delta)
 		walking_body_coll.disabled = true
 		walking_physics_body_coll.disabled = true
 		crouching_body_coll.disabled = false
 		crouching_physics_body_coll.disabled = false
 		walking_mesh.visible = false
 		crouching_mesh.visible = true
-	elif sprinting:
-		curr_speed = SPRINTING_SPEED
-		curr_fov = SPRINTING_FOV
-		head.position.y = lerp(head.position.y, WALKING_DEPTH, 10 * delta)
-		walking_body_coll.disabled = false
-		walking_physics_body_coll.disabled = false
-		crouching_body_coll.disabled = true
-		crouching_physics_body_coll.disabled = true
-		walking_mesh.visible = true
-		crouching_mesh.visible = false
-	elif !crouch_detection.is_colliding():
-		curr_speed = WALKING_SPEED
-		curr_fov = WALKING_FOV
+	else:
+		is_crouching = false
+		if sprinting:
+			curr_speed = SPRINTING_SPEED
+			curr_fov = SPRINTING_FOV
+		else:
+			curr_speed = WALKING_SPEED
+			curr_fov = WALKING_FOV
 		head.position.y = lerp(head.position.y, WALKING_DEPTH, 10 * delta)
 		walking_body_coll.disabled = false
 		walking_physics_body_coll.disabled = false
