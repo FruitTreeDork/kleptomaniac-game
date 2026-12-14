@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://djgjj8wyqc2y" path="res://Scenes/UI/Scripts/Elements/exit.gd" id="6_3r828"]
 [ext_resource type="PackedScene" uid="uid://drhb06x717bmo" path="res://Scenes/UI/Scenes/inventory_box.tscn" id="7_h0pud"]
 [ext_resource type="Texture2D" uid="uid://dwtfef52vowsd" path="res://UI_Assets/Cursors/default_cross.png" id="8_yqgwi"]
+[ext_resource type="PackedScene" uid="uid://cqqe027gmsow3" path="res://Scenes/UI/Scenes/debug_ui.tscn" id="9_8fagb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.83137256, 0.8156863, 0.78431374, 1)
@@ -50,6 +51,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_wunc1")
+
+[node name="DebugUI" parent="." unique_id=1939105964 instance=ExtResource("9_8fagb")]
+visible = false
+layout_mode = 1
+offset_left = 14.0
+offset_top = 64.0
+offset_right = 14.0
+offset_bottom = 64.0
 
 [node name="LeftBar" type="Panel" parent="." unique_id=1161434897]
 layout_mode = 1
