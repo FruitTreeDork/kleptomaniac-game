@@ -4,6 +4,9 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bfdir"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_nb4no"]
+height = 1.2
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yih1u"]
 radius = 0.45
 
@@ -34,8 +37,15 @@ collision_mask = 9
 platform_floor_layers = 4294901761
 script = ExtResource("1_smqvi")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=866735914]
+[node name="WalkingMeshInstance3D" type="MeshInstance3D" parent="." unique_id=866735914]
+layers = 2
 mesh = SubResource("CapsuleMesh_bfdir")
+
+[node name="CrouchingMeshInstance3D" type="MeshInstance3D" parent="." unique_id=11635820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+visible = false
+layers = 2
+mesh = SubResource("CapsuleMesh_nb4no")
 
 [node name="WalkingCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1108765387]
 shape = SubResource("CapsuleShape3D_yih1u")
@@ -132,6 +142,7 @@ physics_interpolation_mode = 2
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1717118352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+cull_mask = 1048573
 fov = 90.0
 
 [node name="MarkerLeftHand" type="Marker3D" parent="Head/Camera3D" unique_id=974195638]

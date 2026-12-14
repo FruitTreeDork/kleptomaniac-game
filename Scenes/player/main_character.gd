@@ -55,6 +55,8 @@ var right_hand_item : object
 @onready var walking_physics_body_coll : CollisionShape3D = $PhysicsBody/WalkingCollisionShape3D
 @onready var crouching_physics_body_coll : CollisionShape3D = $PhysicsBody/CrouchingCollisionShape3D
 
+@onready var walking_mesh : MeshInstance3D = $WalkingMeshInstance3D
+@onready var crouching_mesh : MeshInstance3D = $CrouchingMeshInstance3D
 
 @onready var walking_body_coll : CollisionShape3D = $WalkingCollisionShape3D
 @onready var crouching_body_coll : CollisionShape3D = $CrouchingCollisionShape3D
@@ -259,6 +261,8 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 		walking_physics_body_coll.disabled = true
 		crouching_body_coll.disabled = false
 		crouching_physics_body_coll.disabled = false
+		walking_mesh.visible = false
+		crouching_mesh.visible = true
 	elif sprinting:
 		curr_speed = SPRINTING_SPEED
 		curr_fov = SPRINTING_FOV
@@ -267,6 +271,8 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 		walking_physics_body_coll.disabled = false
 		crouching_body_coll.disabled = true
 		crouching_physics_body_coll.disabled = true
+		walking_mesh.visible = true
+		crouching_mesh.visible = false
 	else:
 		curr_speed = WALKING_SPEED
 		curr_fov = WALKING_FOV
@@ -275,6 +281,8 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 		walking_physics_body_coll.disabled = false
 		crouching_body_coll.disabled = true
 		crouching_physics_body_coll.disabled = true
+		walking_mesh.visible = true
+		crouching_mesh.visible = false
 	
 	var velocity_rate : float = 0.0
 	if direction:
