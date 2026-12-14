@@ -12,4 +12,4 @@ func _ready():
 func _physics_process(_delta):
 	var angle = original_direction.signed_angle_to(global_basis.z, Vector3.UP)
 	var torque = -angle * stiffness - angular_velocity.y * damping
-	apply_torque(Vector3.UP * torque)
+	apply_torque(global_basis.y * torque)

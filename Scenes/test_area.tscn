@@ -7,7 +7,6 @@
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_msx0k"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_m0xqr"]
 [ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="7_kbjuv"]
-[ext_resource type="PackedScene" uid="uid://biiwit8qifeob" path="res://3D_Models/person.glb" id="8_msx0k"]
 [ext_resource type="PackedScene" uid="uid://bqr583ge4rhy5" path="res://Scenes/environment.tscn" id="8_xhu6h"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
 [ext_resource type="PackedScene" uid="uid://ddrms0ev2ydk1" path="res://Scenes/Objects/waffle_iron.tscn" id="11_kdq2s"]
@@ -190,9 +189,9 @@ size = Vector3(1, 0.4, 2.5)
 [node name="test_area" type="Node3D" unique_id=190970809]
 
 [node name="drizzle" parent="." unique_id=166496182 node_paths=PackedStringArray("ingame_ui", "enemy") instance=ExtResource("1_gv3r5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6072707, 0)
 ingame_ui = NodePath("../InGameUi")
-enemy = NodePath("../enemy")
+enemy = NodePath("../Enemies/enemy")
 
 [node name="FuncGodotMap" type="Node3D" parent="." unique_id=1423132196]
 script = ExtResource("2_kbjuv")
@@ -370,50 +369,41 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.475995, 1.5026796, -5.50533
 [node name="waffle_iron" parent="Objects" unique_id=208343959 instance=ExtResource("11_kdq2s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, -5)
 
+[node name="table" parent="Objects" unique_id=1198774100 instance=ExtResource("13_6s2c6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2762823, 0)
+
 [node name="Environment" parent="." unique_id=1799677638 instance=ExtResource("8_xhu6h")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=908890511]
-transform = Transform3D(-1, 0, 8.742278e-08, 8.742278e-08, 0, 1, 0, 1, 0, 0, 5.9327717, -1.1159191)
-light_color = Color(0.98826236, 0, 0.28320342, 1)
-shadow_enabled = true
-spot_range = 8.675457
+[node name="Interactables" type="Node3D" parent="." unique_id=1415452756]
 
-[node name="InGameUi" parent="." unique_id=1488047598 instance=ExtResource("7_kbjuv")]
-
-[node name="person" parent="." unique_id=2002073090 instance=ExtResource("8_msx0k")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 29, 5, 6)
-
-[node name="enemy" parent="." unique_id=275048603 instance=ExtResource("10_sm5jj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 2.5000005, -6.1000004)
-
-[node name="Door" parent="." unique_id=1334753335 instance=ExtResource("11_nu6al")]
+[node name="Door" parent="Interactables" unique_id=1334753335 instance=ExtResource("11_nu6al")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0258305, 0.4925834, 13.533344)
 
-[node name="TopHingeJoint3D" parent="Door" index="3" unique_id=1923281104]
-node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
+[node name="TopHingeJoint3D" parent="Interactables/Door" index="3" unique_id=1923281104]
+node_b = NodePath("../../../FuncGodotMap/entity_0_worldspawn")
 
-[node name="BottomHingeJoint3D" parent="Door" index="4" unique_id=683880202]
-node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
+[node name="BottomHingeJoint3D" parent="Interactables/Door" index="4" unique_id=683880202]
+node_b = NodePath("../../../FuncGodotMap/entity_0_worldspawn")
 
-[node name="Door2" parent="." unique_id=526419718 instance=ExtResource("11_nu6al")]
+[node name="Door2" parent="Interactables" unique_id=526419718 instance=ExtResource("11_nu6al")]
 transform = Transform3D(-1, -3.821371e-15, 8.742278e-08, -8.742278e-08, 4.371139e-08, -1, 0, -1, -4.371139e-08, 18.47417, 4.392584, 1.5333443)
 
-[node name="TopHingeJoint3D" parent="Door2" index="3" unique_id=1923281104]
-node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
+[node name="TopHingeJoint3D" parent="Interactables/Door2" index="3" unique_id=1923281104]
+node_b = NodePath("../../../FuncGodotMap/entity_0_worldspawn")
 
-[node name="BottomHingeJoint3D" parent="Door2" index="4" unique_id=683880202]
-node_b = NodePath("../../FuncGodotMap/entity_0_worldspawn")
+[node name="BottomHingeJoint3D" parent="Interactables/Door2" index="4" unique_id=683880202]
+node_b = NodePath("../../../FuncGodotMap/entity_0_worldspawn")
 
-[node name="hoop_coll" type="Area3D" parent="." unique_id=1279133174]
+[node name="hoop_coll" type="Area3D" parent="Interactables" unique_id=1279133174]
 collision_layer = 29
 collision_mask = 29
 script = ExtResource("12_kdq2s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="hoop_coll" unique_id=727883821]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/hoop_coll" unique_id=727883821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.3, 0.25)
 shape = SubResource("BoxShape3D_yih1u")
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="hoop_coll" unique_id=1585325467]
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Interactables/hoop_coll" unique_id=1585325467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 4.6, 0.2)
 emitting = false
 amount = 16
@@ -431,10 +421,14 @@ linear_accel_min = -6.58
 linear_accel_max = 11.84
 scale_amount_min = 0.25
 
-[node name="table" parent="." unique_id=1198774100 instance=ExtResource("13_6s2c6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2762823, 0)
+[node name="Enemies" type="Node3D" parent="." unique_id=992168503]
 
-[connection signal="body_entered" from="hoop_coll" to="hoop_coll" method="_on_body_entered"]
+[node name="enemy" parent="Enemies" unique_id=275048603 instance=ExtResource("10_sm5jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 2.5000005, -6.1000004)
 
-[editable path="Door"]
-[editable path="Door2"]
+[node name="InGameUi" parent="." unique_id=1488047598 instance=ExtResource("7_kbjuv")]
+
+[connection signal="body_entered" from="Interactables/hoop_coll" to="Interactables/hoop_coll" method="_on_body_entered"]
+
+[editable path="Interactables/Door"]
+[editable path="Interactables/Door2"]
