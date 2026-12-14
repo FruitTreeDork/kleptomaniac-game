@@ -31,6 +31,9 @@ radius = 0.2569116
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3p8rt"]
 points = PackedVector3Array(0.14462501, 0.13781738, 0.5, 0.14462501, -0.13781738, 0.5, 0.14462501, 0.13781738, -0.5, -0.14465332, 0.13781738, 0.5, -0.14465332, -0.13781738, 0.5, 0.14462501, -0.13781738, -0.5, -0.14465332, 0.13781738, -0.5, -0.14465332, -0.13781738, -0.5)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_nb4no"]
+radius = 0.4
+
 [node name="drizzle" type="CharacterBody3D" unique_id=166496182 groups=["player"]]
 collision_layer = 2
 collision_mask = 9
@@ -54,6 +57,7 @@ shape = SubResource("CapsuleShape3D_yih1u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 shape = SubResource("CapsuleShape3D_5v6xn")
 disabled = true
+debug_color = Color(1, 1, 0, 0.41960785)
 
 [node name="PhysicsBody" type="RigidBody3D" parent="." unique_id=1407844513]
 top_level = true
@@ -65,11 +69,13 @@ lock_rotation = true
 
 [node name="WalkingCollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=2061407779]
 shape = SubResource("CapsuleShape3D_smqvi")
+debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="CrouchingCollisionShape3D" type="CollisionShape3D" parent="PhysicsBody" unique_id=1260929151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 shape = SubResource("CapsuleShape3D_te7la")
 disabled = true
+debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Hands" type="Node3D" parent="." unique_id=1594092662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2897523, 0)
@@ -150,6 +156,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, -0.409, -1)
 
 [node name="MarkerRightHand" type="Marker3D" parent="Head/Camera3D" unique_id=728042775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, -0.4, -1)
+
+[node name="CrouchDetectionShapeCast3D" type="ShapeCast3D" parent="." unique_id=1782516660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("SphereShape3D_nb4no")
+target_position = Vector3(0, 0.85, 0)
+collision_mask = 9
+debug_shape_custom_color = Color(0, 1, 0, 1)
 
 [node name="left_hand_charge" type="ProgressBar" parent="." unique_id=1727795682]
 offset_left = 64.0

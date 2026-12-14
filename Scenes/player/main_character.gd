@@ -61,6 +61,8 @@ var right_hand_item : object
 @onready var walking_body_coll : CollisionShape3D = $WalkingCollisionShape3D
 @onready var crouching_body_coll : CollisionShape3D = $CrouchingCollisionShape3D
 
+@onready var crouch_detection : ShapeCast3D = $CrouchDetectionShapeCast3D
+
 @onready var head : Node3D = $Head
 @onready var camera : Camera3D = $Head/Camera3D
 
@@ -273,7 +275,7 @@ func HandlePlayerMovement(direction: Vector3, delta: float):
 		crouching_physics_body_coll.disabled = true
 		walking_mesh.visible = true
 		crouching_mesh.visible = false
-	else:
+	elif !crouch_detection.is_colliding():
 		curr_speed = WALKING_SPEED
 		curr_fov = WALKING_FOV
 		head.position.y = lerp(head.position.y, WALKING_DEPTH, 10 * delta)
