@@ -3,8 +3,6 @@ extends CharacterBody3D
 class_name player
 
 
-var player_detected : bool = false
-
 const ACCELERATION : float = 80.0
 const DECELERATION : float = 20.0
 const WALKING_SPEED : float = 5.0
@@ -86,8 +84,6 @@ var right_hand_item : object
 @onready var left_hand_charge : ProgressBar = $left_hand_charge
 @onready var right_hand_charge : ProgressBar = $right_hand_charge
 
-@onready var exposure_bar : ProgressBar = $ExposureBar
-
 @export var ingame_ui: Control
 @export var enemy : CharacterBody3D
 
@@ -95,8 +91,6 @@ var right_hand_item : object
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	ingame_ui.settings_toggled.connect(_on_settings_toggled)
-	if enemy:
-		enemy.player_detected.connect(_on_player_detected)
 	physics_body.add_collision_exception_with(self)
 	for hand in [left_hand, right_hand]:
 		hand.add_collision_exception_with(self)
@@ -136,10 +130,6 @@ func _physics_process(delta: float) -> void:
 	HandleBodyFollow(delta)
 	HandleHandFollow(left_hand, left_hand_marker, delta)
 	HandleHandFollow(right_hand, right_hand_marker, delta)
-	if player_detected:
-		exposure_bar.value += 1
-	else:
-		exposure_bar.value -= 0.01
 
 
 func _on_right_hand_area_body_entered(body: Node3D) -> void:
@@ -377,7 +367,3 @@ func HandleThrow(hand_item, hand_obj, hand_throw_timer : Timer, state : Dictiona
 		state.throwing = false
 		state.interacting = false
 		hand_throw_timer.stop()
-
-
-func _on_player_detected(is_detected: bool):
-	player_detected = is_detected

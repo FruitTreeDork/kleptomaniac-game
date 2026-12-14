@@ -12,8 +12,6 @@ var health = 100
 
 var target_body
 
-signal player_detected(is_detected: bool)
-
 enum {  idle = 0,
 		walking = 1,
 		too_close = 2,
@@ -40,7 +38,6 @@ func _physics_process(delta: float) -> void:
 		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().name == "drizzle":
 			target_body = ray_cast_3d.get_collider()
 			state = walking
-		player_detected.emit(false)
 	elif (state == walking) or (ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().name == "drizzle"):
 		if target_body:
 			self.look_at(target_body.position)
@@ -50,14 +47,12 @@ func _physics_process(delta: float) -> void:
 			velocity = dir * SPEED * delta
 			#move_and_slide()
 			animation_player.play("shmoving")
-			player_detected.emit(false)
 	elif state == too_close:
 		velocity = Vector3.ZERO
 		self.look_at(target_body.position)
 		self.rotation.x = 0
 		self.rotation.z = 0
 		animation_player.play("wave")
-		player_detected.emit(true)
 	elif state == dead:
 		velocity = Vector3.ZERO
 		default_col.disabled = true
