@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bf8jnfrx0g5tp" path="res://Scenes/objects/toxic_barrel.tscn" id="3_3n873"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_msx0k"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_m0xqr"]
+[ext_resource type="Script" uid="uid://6otvht3884y3" path="res://Scenes/objects/object_resource.gd" id="6_xhu6h"]
 [ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="7_kbjuv"]
 [ext_resource type="PackedScene" uid="uid://bqr583ge4rhy5" path="res://Scenes/environment.tscn" id="8_xhu6h"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="10_sm5jj"]
@@ -180,6 +181,42 @@ points = PackedVector3Array(-6.5, 0.5, -4, -8.5, 2.9999995, -4, -8.5, 0.5, -4, -
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_frnne"]
 points = PackedVector3Array(-6.5, 0.5, -7, -8.5, 3.4999998, -7, -8.5, 0.5, -7, -6.5, 0.5, -9, -8.5, 3.4999998, -9, -8.5, 0.5, -9)
+
+[sub_resource type="Resource" id="Resource_f4m3k"]
+script = ExtResource("6_xhu6h")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_0u4ks"]
+script = ExtResource("6_xhu6h")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_868op"]
+script = ExtResource("6_xhu6h")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_xhu6h"]
+resource_local_to_scene = true
+script = ExtResource("6_xhu6h")
+name = "toxic barrel"
+material = "metal"
+two_handed = true
+throwable = true
+metadata/_custom_type_script = "uid://6otvht3884y3"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yih1u"]
 size = Vector3(1, 0.4, 2.5)
@@ -356,15 +393,19 @@ shape = SubResource("ConvexPolygonShape3D_frnne")
 
 [node name="bottle" parent="Objects" unique_id=762593186 instance=ExtResource("2_kpu7f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+obj_data = SubResource("Resource_f4m3k")
 
 [node name="bottle2" parent="Objects" unique_id=626855485 instance=ExtResource("2_kpu7f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7096844, 1, -3)
+obj_data = SubResource("Resource_0u4ks")
 
 [node name="bottle3" parent="Objects" unique_id=52352538 instance=ExtResource("2_kpu7f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3514722, 1, -3.030888)
+obj_data = SubResource("Resource_868op")
 
 [node name="toxic_barrel" parent="Objects" unique_id=1717803274 instance=ExtResource("3_3n873")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.475995, 1.5026796, -5.5053387)
+obj_data = SubResource("Resource_xhu6h")
 
 [node name="waffle_iron" parent="Objects" unique_id=208343959 instance=ExtResource("11_kdq2s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, -5)

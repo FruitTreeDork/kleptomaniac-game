@@ -18,14 +18,15 @@ func _process(_delta: float) -> void:
 
 
 func breaking():
-	if obj_data.durability > -1:
+	if obj_data.durrability > -1:
 		var colliding_bodies = self.get_colliding_bodies()
 		await get_tree().physics_frame
 		if colliding_bodies.size() > 0 and obj_data.thrown:
 			if colliding_bodies[0].get_collision_layer_value(1):
-				obj_data.durability -= 1
+				obj_data.durrability -= 1
 				print(colliding_bodies[0])
-				if obj_data.durability <= 0:
+				print(obj_data.durrability)
+				if obj_data.durrability <= 0:
 					self.queue_free()
 	
 	

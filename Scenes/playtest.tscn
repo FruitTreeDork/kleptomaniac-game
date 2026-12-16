@@ -7,11 +7,12 @@
 [ext_resource type="Material" uid="uid://b2l1pv77q5cos" path="res://addons/func_godot/textures/air_text.tres" id="4_qloae"]
 [ext_resource type="Material" uid="uid://dgdq1w6r0c117" path="res://addons/func_godot/textures/wood.tres" id="4_vys6x"]
 [ext_resource type="Material" uid="uid://refyikinhhje" path="res://addons/func_godot/textures/sand.tres" id="5_04ekg"]
-[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/ui/Scenes/in_game_ui.tscn" id="5_6h2r7"]
+[ext_resource type="PackedScene" uid="uid://dqw2hb8v7506o" path="res://Scenes/UI/Scenes/in_game_ui.tscn" id="5_6h2r7"]
 [ext_resource type="PackedScene" uid="uid://c16ljrtw688bf" path="res://Scenes/objects/table.tscn" id="6_436eo"]
 [ext_resource type="PackedScene" uid="uid://8foyldyj3lgb" path="res://Scenes/objects/bottle.tscn" id="7_436eo"]
 [ext_resource type="PackedScene" uid="uid://dj4mb2ag0n2lk" path="res://Scenes/Enemies/enemy_test.tscn" id="8_sypid"]
 [ext_resource type="PackedScene" uid="uid://bp6fiijk6humc" path="res://3D_Models/flock_cam.glb" id="9_dxyj7"]
+[ext_resource type="Script" uid="uid://6otvht3884y3" path="res://Scenes/objects/object_resource.gd" id="11_agyyx"]
 [ext_resource type="PackedScene" uid="uid://bydnb3rs2aqek" path="res://Scenes/Interactables/door.tscn" id="11_vys6x"]
 [ext_resource type="PackedScene" uid="uid://bf8jnfrx0g5tp" path="res://Scenes/objects/toxic_barrel.tscn" id="14_04ekg"]
 
@@ -380,6 +381,82 @@ points = PackedVector3Array(-21.5, 4, -58.5, -21.5, 3.5, -58.5, -26, 4, -58.5, -
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gnsxd"]
 points = PackedVector3Array(-2.5, 12.5, -45, -2.5, 12, -45, -31, 12.5, -45, -31, 12, -45, -2.5, 12.5, -60.5, -2.5, 12, -60.5, -31, 12.5, -60.5, -31, 12, -60.5)
 
+[sub_resource type="Resource" id="Resource_fih5n"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_ugyfk"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_40lc7"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_4g3ym"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_h2ihm"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "toxic barrel"
+material = "metal"
+two_handed = true
+throwable = true
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_7l0op"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "toxic barrel"
+material = "metal"
+two_handed = true
+throwable = true
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_blmvk"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "toxic barrel"
+material = "metal"
+two_handed = true
+throwable = true
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
+[sub_resource type="Resource" id="Resource_arif7"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "toxic barrel"
+material = "metal"
+two_handed = true
+throwable = true
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
 [node name="Node3D" type="Node3D" unique_id=618770582]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=515788494]
@@ -708,15 +785,19 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13,
 
 [node name="bottle" parent="." unique_id=52352538 instance=ExtResource("7_436eo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.966667, 2.4, -17.933334)
+obj_data = SubResource("Resource_fih5n")
 
 [node name="bottle2" parent="." unique_id=2145907339 instance=ExtResource("7_436eo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.866667, 2.4, -18.233334)
+obj_data = SubResource("Resource_ugyfk")
 
 [node name="bottle3" parent="." unique_id=2020527225 instance=ExtResource("7_436eo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.466667, 2.4, -17.533333)
+obj_data = SubResource("Resource_40lc7")
 
 [node name="bottle4" parent="." unique_id=293601843 instance=ExtResource("7_436eo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.200002, 2.4, -17.7)
+obj_data = SubResource("Resource_4g3ym")
 
 [node name="enemy" parent="." unique_id=275048603 instance=ExtResource("8_sypid")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.099999, 2.5, -24.800001)
@@ -747,12 +828,16 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.
 
 [node name="ToxicBarrel" parent="." unique_id=1681238014 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.299997, 1.5000001, -59.2)
+obj_data = SubResource("Resource_h2ihm")
 
 [node name="ToxicBarrel2" parent="." unique_id=295003693 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.299997, 1.5000001, -46.3)
+obj_data = SubResource("Resource_7l0op")
 
 [node name="ToxicBarrel3" parent="." unique_id=931090374 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.299996, 1.5000001, -46.3)
+obj_data = SubResource("Resource_blmvk")
 
 [node name="ToxicBarrel4" parent="." unique_id=1832196612 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.199997, 1.5000001, -59.3)
+obj_data = SubResource("Resource_arif7")
