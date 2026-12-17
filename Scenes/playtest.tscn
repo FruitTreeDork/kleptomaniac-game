@@ -381,6 +381,16 @@ points = PackedVector3Array(-21.5, 4, -58.5, -21.5, 3.5, -58.5, -26, 4, -58.5, -
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gnsxd"]
 points = PackedVector3Array(-2.5, 12.5, -45, -2.5, 12, -45, -31, 12.5, -45, -31, 12, -45, -2.5, 12.5, -60.5, -2.5, 12, -60.5, -31, 12.5, -60.5, -31, 12, -60.5)
 
+[sub_resource type="Resource" id="Resource_agyyx"]
+resource_local_to_scene = true
+script = ExtResource("11_agyyx")
+name = "bottle"
+material = "glass"
+throwable = true
+stackable = true
+durrability = 1
+metadata/_custom_type_script = "uid://6otvht3884y3"
+
 [sub_resource type="Resource" id="Resource_fih5n"]
 resource_local_to_scene = true
 script = ExtResource("11_agyyx")
@@ -414,11 +424,10 @@ metadata/_custom_type_script = "uid://6otvht3884y3"
 [sub_resource type="Resource" id="Resource_4g3ym"]
 resource_local_to_scene = true
 script = ExtResource("11_agyyx")
-name = "bottle"
-material = "glass"
+name = "toxic barrel"
+material = "metal"
+two_handed = true
 throwable = true
-stackable = true
-durrability = 1
 metadata/_custom_type_script = "uid://6otvht3884y3"
 
 [sub_resource type="Resource" id="Resource_h2ihm"]
@@ -440,15 +449,6 @@ throwable = true
 metadata/_custom_type_script = "uid://6otvht3884y3"
 
 [sub_resource type="Resource" id="Resource_blmvk"]
-resource_local_to_scene = true
-script = ExtResource("11_agyyx")
-name = "toxic barrel"
-material = "metal"
-two_handed = true
-throwable = true
-metadata/_custom_type_script = "uid://6otvht3884y3"
-
-[sub_resource type="Resource" id="Resource_arif7"]
 resource_local_to_scene = true
 script = ExtResource("11_agyyx")
 name = "toxic barrel"
@@ -785,19 +785,19 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13,
 
 [node name="bottle" parent="." unique_id=52352538 instance=ExtResource("7_436eo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.966667, 2.4, -17.933334)
-obj_data = SubResource("Resource_fih5n")
+obj_data = SubResource("Resource_agyyx")
 
 [node name="bottle2" parent="." unique_id=2145907339 instance=ExtResource("7_436eo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.866667, 2.4, -18.233334)
-obj_data = SubResource("Resource_ugyfk")
+obj_data = SubResource("Resource_fih5n")
 
 [node name="bottle3" parent="." unique_id=2020527225 instance=ExtResource("7_436eo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.466667, 2.4, -17.533333)
-obj_data = SubResource("Resource_40lc7")
+obj_data = SubResource("Resource_ugyfk")
 
 [node name="bottle4" parent="." unique_id=293601843 instance=ExtResource("7_436eo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.200002, 2.4, -17.7)
-obj_data = SubResource("Resource_4g3ym")
+obj_data = SubResource("Resource_40lc7")
 
 [node name="enemy" parent="." unique_id=275048603 instance=ExtResource("8_sypid")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.099999, 2.5, -24.800001)
@@ -828,16 +828,16 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -23.
 
 [node name="ToxicBarrel" parent="." unique_id=1681238014 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.299997, 1.5000001, -59.2)
-obj_data = SubResource("Resource_h2ihm")
+obj_data = SubResource("Resource_4g3ym")
 
 [node name="ToxicBarrel2" parent="." unique_id=295003693 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.299997, 1.5000001, -46.3)
-obj_data = SubResource("Resource_7l0op")
+obj_data = SubResource("Resource_h2ihm")
 
 [node name="ToxicBarrel3" parent="." unique_id=931090374 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.299996, 1.5000001, -46.3)
-obj_data = SubResource("Resource_blmvk")
+obj_data = SubResource("Resource_7l0op")
 
 [node name="ToxicBarrel4" parent="." unique_id=1832196612 instance=ExtResource("14_04ekg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.199997, 1.5000001, -59.3)
-obj_data = SubResource("Resource_arif7")
+obj_data = SubResource("Resource_blmvk")
