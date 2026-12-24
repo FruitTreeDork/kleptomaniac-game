@@ -28,11 +28,29 @@ func breaking():
 				print(obj_data.durrability)
 				if obj_data.durrability <= 0:
 					await get_tree().physics_frame
-					self.queue_free()
+					destroy_obj()
 	
 	
 	
 
+func destroy_obj() -> void:
+	var particle : CPUParticles3D
+	print(self.get_children())
+	
+	for i in self.get_children():
+		if i is MeshInstance3D:
+			i.visible = false
+		if i is CollisionObject3D:
+			i.disabled = true
+		if i is CPUParticles3D:
+			i.emitting = true
+			particle = i
+	
+	if particle:
+		await get_tree().create_timer(particle.lifetime).timeout
+		self.queue_free()
+	else:
+		self.queue_free()
 ### 
 # for breaking: 
 # if player throws and object collides, breaks upon impact
