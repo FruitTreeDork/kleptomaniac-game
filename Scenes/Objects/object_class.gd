@@ -25,8 +25,8 @@ func breaking():
 		if colliding_bodies.size() > 0 and obj_data.thrown:
 			if colliding_bodies[0].get_collision_layer_value(1):
 				obj_data.durrability -= 1
-				print(colliding_bodies[0])
-				print(obj_data.durrability)
+				#print(colliding_bodies[0])
+				#print(obj_data.durrability)
 				if obj_data.durrability <= 0:
 					await get_tree().physics_frame
 					destroy_obj()
@@ -36,7 +36,7 @@ func breaking():
 
 func destroy_obj() -> void:
 	var particle : CPUParticles3D
-	print(self.get_children())
+	#print(self.get_children())
 	
 	for i in self.get_children():
 		if i is MeshInstance3D:
@@ -46,6 +46,8 @@ func destroy_obj() -> void:
 		if i is CPUParticles3D:
 			i.emitting = true
 			particle = i
+		if i is AudioStreamPlayer3D:
+			i.play()
 	
 	if particle:
 		await get_tree().create_timer(particle.lifetime).timeout

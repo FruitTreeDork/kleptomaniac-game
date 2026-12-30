@@ -36,6 +36,7 @@ folder_colors={
 "res://3D_Models/": "yellow",
 "res://Art/": "red",
 "res://Audio/": "teal",
+"res://Music_and_SFX/": "purple",
 "res://Scenes/": "pink",
 "res://Themes_and_fonts/": "blue",
 "res://UI_Assets/": "blue"

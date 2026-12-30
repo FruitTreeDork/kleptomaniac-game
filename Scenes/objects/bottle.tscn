@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://sngqlque0kiq" path="res://Scenes/objects/object_class.gd" id="1_fbsok"]
 [ext_resource type="Texture2D" uid="uid://c4b4oks4v0t35" path="res://3D_Models/textures/bottle_Material.png" id="1_gy0vf"]
 [ext_resource type="Script" uid="uid://6otvht3884y3" path="res://Scenes/objects/object_resource.gd" id="2_iv3et"]
+[ext_resource type="AudioStream" uid="uid://dp7jm68ppmebv" path="res://Music_and_SFX/SFX/glass_shattering.wav" id="4_gdpua"]
 
 [sub_resource type="Resource" id="Resource_kpu7f"]
 resource_local_to_scene = true
@@ -85,3 +86,6 @@ gravity = Vector3(0, 1, 0)
 initial_velocity_max = 1.0
 scale_amount_min = 0.05
 scale_amount_max = 0.1
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1130115993]
+stream = ExtResource("4_gdpua")
