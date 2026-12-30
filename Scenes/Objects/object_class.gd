@@ -11,6 +11,7 @@ func Throw(camera: Camera3D, speed : float):
 	self.linear_velocity = direction * speed
 
 func Interact():
+	GlobalObjectActions.find_interact(self.obj_data.name)
 	pass
 
 func _process(_delta: float) -> void:
